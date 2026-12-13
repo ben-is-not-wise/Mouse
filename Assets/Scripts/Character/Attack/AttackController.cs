@@ -181,6 +181,7 @@ namespace HackedDesign
             }
 
             Animator.SetTrigger(AnimatorParams.Shoot);
+            AudioManager.Instance?.Play("Shoot", Pivot);
 
             if (isPlayer)
             {
@@ -192,7 +193,7 @@ namespace HackedDesign
 
             var dir = (target - start).normalized;
 
-            ProjectilePool.Instance.Spawn(Projectile.ProjectileType.Bullet, start, dir, weapon.ShootDamage, weapon.definition.projectileForce, owner: character);
+            ProjectilePool.Instance.Spawn(Projectile.ProjectileType.Bullet, start, dir, OperatingSystem.ScaleDamage(weapon.ShootDamage), weapon.definition.projectileForce, owner: character);
 
             OperatingSystem.DecreaseAmmo();
 
@@ -260,7 +261,7 @@ namespace HackedDesign
 
             var velocity = Ballistics.SolveArc(start, target, speed);
 
-            ProjectilePool.Instance.Spawn(Projectile.ProjectileType.Grenade, start, (Vector3)velocity.normalized, weapon.ShootDamage, velocity.magnitude, gravity: true, owner: character);
+            ProjectilePool.Instance.Spawn(Projectile.ProjectileType.Grenade, start, (Vector3)velocity.normalized, OperatingSystem.ScaleDamage(weapon.ShootDamage), velocity.magnitude, gravity: true, owner: character);
 
             OperatingSystem.DecreaseAmmo();
         }
@@ -293,11 +294,11 @@ namespace HackedDesign
                 return;
             }
 
-            if (hitTransform.TryGetComponent<CharController>(out var targetChar))
+            if (hitTransform.TryGetComponent<IDamageable>(out var targetChar))
             {
                 if (!targetChar.IsDead)
                 {
-                    var damage = OperatingSystem.MeleeWeapon?.MeleeDamage ?? 0;
+                    var damage = OperatingSystem.ScaleDamage(OperatingSystem.MeleeWeapon?.MeleeDamage ?? 0);
                     targetChar.TakeDamage(damage, hitPoint, (Vector3)hitPoint - Pivot, true);
                     DamageNumberPool.Instance.Spawn(damage, hitPoint);
 

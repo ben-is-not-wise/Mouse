@@ -10,5 +10,6 @@ namespace HackedDesign
         Attack,
         Advance,
         AutoShoot,
+        Search, // append only: serialized as int in UtilityBrainSettings assets
     }
 }

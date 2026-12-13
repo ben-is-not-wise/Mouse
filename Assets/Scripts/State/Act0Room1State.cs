@@ -20,7 +20,6 @@ namespace HackedDesign
             this.cutscene = game.Level.ShowCutscene(Cutscenes.MouseStartingRoom1, false, true, game.Player);
             //game.Player.Character.Shadow.enabled = false;
             game.Player.Character.SetStateIdle();
-            DialogManager.Instance.SetMessages("intro_messages");
 
             this.cutscene.Play(game);
         }

@@ -1,67 +1,58 @@
-sequence,speaker,speakertitle,emotion,message,subject,read,setflag,text
-intro_messages,Boss,Boss,Default,TRUE,Shift?,,AcceptBossMission,"M. Want some overtime work?
-Allison Corp HQ needs some extra coverage tonight. Need some security on the roof. Thomasin's pulled out sick, so you're it. Come on M, don't give me that look. Will be a quiet night. You'll be fine. Think of the holiday rates. 
-
-Allison Corp, 11:30PM. Easy money. 
-
-Thanks M,"
-intro_messages,Thomasin,Thomasin,Sad,TRUE,Sorry M,TRUE,,"Hey M, sorry about tonight. I've caught a cold, and I don't want to make it worse out there. I'll make it up to you"
-intro_messages,Unknown,Unknown,Sad,TRUE,New Glacier ICE,TRUE,,M. Got that ICE you requested. ssh://1zyys.adddscrr1pax.au/233zazz334f. Enjoy…
-intro_messages,Aipets,Customer Support,Default,TRUE,How is Kat settling in?,TRUE,,"Dear Customer.
-
-We're writing to you wishing you all the best with the purchase of your new Aipet kitten. Aipets are just like the real thing, with all the love of a real animal. Without the need for a Class A social score. 
-
-We know *Kat* will give you many years of love.
-
-Aipets Customer Support"
-intro_room1,Mouse PD,Mouse,Angry,FALSE,,,,"*It was the night before christmas, and all through the city, not a creature was stirring, except for a Mouse…*"
-intro_room1,Mouse PD,Mouse,Blink,FALSE,,,,*A buzzing keeps going off in the distant haze of consciousness.*
-intro_room1,Mouse PD,Mouse,Confused,FALSE,,,,*A new message notification flashes on your neuro-shell. Work. Sigh.*
-intro_room1,Mouse PD,Mouse,Confused,FALSE,,,,Press ESC to pause and open up the interface to your neuro-shell to see your current tasks.
-intro_room1bed,Mouse PD,Mouse,Blink,FALSE,,,,"*You yawn. A few more minutes wouldn't hurt, would it?*"
-intro_room1cat,Mouse PD,Mouse,Happy,FALSE,,,,"*Kat, short  for Empress Katherine the Greatest Furbaby, first of her name.*"
-intro_room1cat,Mouse PD,Mouse,Confused,FALSE,,,,"*Kat remained fast asleep, recharging. You'd finally saved up enough for a RealCat™ - with realistic claws and the softest tummy fur - AI pet a few months ago.*"
-intro_room1cat,Mouse PD,Mouse,Happy,FALSE,,,,*Which was no small feat on your class B salary.*
-intro_room1coffee,Mouse PD,Mouse,Confused,FALSE,,,,*No amount of caffeine is going to help you stay awake tonight*
-intro_room1door,Mouse PD,Mouse,Angry,FALSE,,,,*You can't just ignore the message from work*
-intro_room1aircon,Mouse PD,Mouse,Default,FALSE,,,,*Your HPD worker class B employment contract even includes airconditioning with your apartment*
-intro_roof1,Mouse PD,Mouse,Default,FALSE,,,,*A light drizzle falls over the sleeping city of Horizon*
-intro_roof2,Mouse PD,Mouse,Confused,FALSE,,,,"Hold it, who are you?"
-intro_roof2,unknown,unknown,Happy,FALSE,,,,Does it matter? Nap time.
-intro_roof3,Mouse PD,Mouse,Blink,FALSE,,,,*Static swells in fills your vision and the world suddenly fades to a silent grey…*
-intro_roof4,Mouse PD,Mouse,Confused,FALSE,,,,*Two notification alarms in one night… You come too on the rooftop. That alarm is actually coming from the police heli hovering overhead.*
-intro_roof5,Boss,Boss,Angry,FALSE,,,,"Welcome back to reality M. First Thomasin calls off sick, then thieves enter the Allison facility and steal 21 TB of ghost data during a transfer."
-intro_roof4,Mouse PD,Mouse,Confused,FALSE,,,,"Boss, what are you doing here?"
-intro_roof5,Boss,Boss,Upset,FALSE,,,,"And you, M, let them walk right past."
-intro_roof5,Mouse PD,Mouse,Confused,FALSE,,,,I had nothing to do with it…
-intro_roof5,Boss,Boss,Default,FALSE,,,,"I just watched the tapes, show you standing there the whole time while the thief walks right past you"
-intro_roof5,Boss,Boss,Default,FALSE,,,,It even looks like she stopped and had a chat. Do you deny that you're were colluding with the thief?
-intro_roof5,Mouse PD,Mouse,Confused,FALSE,,,,That doesn't make sense.
-intro_roof5,Boss,Boss,Default,FALSE,,,,"I hope pay was worth it, because you are under arrest. Your employment at Hyperion PD has been terminated"
-intro_roof5,Mouse PD,Mouse,Confused,FALSE,,,,"What, I…"
-intro_roof5,Boss,Boss,Default,FALSE,,,,"All property of the HPD, including your HPD provided employee unit and all complementary property within revert immediately to the HPD's ownership"
-intro_roof5,Boss,Boss,Default,FALSE,,,,"And as of 30 seconds ago, your social rights have reverted to class D"
-intro_roof5,Boss,Boss,Default,FALSE,,,,"Now, if you'd be kind enough to stay still and hold out your hands, these fine security officers need to cuff you."
-intro_roof5,Mouse PD,Mouse,Confused,FALSE,,,,"*You know, M, you think to yourself. There is another option. You could always…*"
-intro_roof5,Mouse PD,Mouse,Confused,FALSE,,,,"<color=""#990000"">Run!</color>"
-intro_intermission1,Hotdog Vendor,Hotdog Vendor,Happy,FALSE,,,,"Take a seat, friend. You look down on your luck."
-intro_intermission1,Hotdog Vendor,Hotdog Vendor,Confused,FALSE,,,,Another victim of the corp hegemony?
-intro_intermission1,Mouse,Mouse,Blink,FALSE,,,,*You nod.*
-intro_intermission1,Hotdog Vendor,Hotdog Vendor,Default,FALSE,,,,Who do you work for?
-intro_intermission1,Mouse,Mouse,Upset,FALSE,,,,Did. *You flash your useless HPD ID.*
-intro_intermission1,Hotdog Vendor,Hotdog Vendor,Default,FALSE,,,,Of course. Hungry?
-intro_intermission1,Mouse,Mouse,Default,FALSE,,,,*You nod again*
-intro_intermission1,Hotdog Vendor,Hotdog Vendor,Confused,FALSE,,,,Toppings?
-intro_intermission1,Mouse,Mouse,Blink,FALSE,,,,*You shrug.*
-intro_intermission1,Hotdog Vendor,Hotdog Vendor,Happy,FALSE,,,,The works then. On the house.
-intro_intermission1,Hotdog Vendor,Hotdog Vendor,Glee,FALSE,,,,A good evening starts with a good hotdog friend.
-intro_intermission2,Anarchist,Anarchist,Angry,FALSE,,,,"Class C Security, huh. I'd be careful flashing that card around here. I overheard your predicament."
-intro_intermission2,Anarchist,Anarchist,Happy,FALSE,,,,"What did you do? Penetration? Diving? Exploiting? Wait, don't tell me. You have the eyes of a solo."
-intro_intermission2,Anarchist,Anarchist,Default,FALSE,,,,"I have work for somebody like you. If you're interested, of course... Simple slurp and dash. Walk in, fiddle some slots, walk out."
-intro_intermission2,Anarchist,Anarchist,Happy,FALSE,,,,Easy work.
-intro_intermission2,Mouse,Mouse,Confused,FALSE,,,,"*At this point, what do you have to lose? You know.*"
-intro_intermission2,Anarchist,Anarchist,Default,FALSE,,,,*He slides a note and a memory stick to you across the counter. The note is the name of a corp.*
-intro_intermission2,Anarchist,Anarchist,Happy,FALSE,,,,Speak to Salie when you're ready. She can get you in the front door. The rest will be on you.
-intro_intermission2,Anarchist,Anarchist,Default,FALSE,,,,"Take everything you can get your hands on. The more, the happier I'll be. Meet me back here once you're done."
-intro_intermission2,Mouse,Mouse,Confused,FALSE,,,,Security?
-intro_intermission2,Anarchist,Anarchist,Glee,FALSE,,,,*He shrugs.*Do what you need to do.
+sequence,speaker,speakertitle,emotion,setflag,text
+intro_room1,Mouse PD,Mouse,Angry,,"*It was the night before christmas, and all through the city, not a creature was stirring, except for a Mouse…*"
+intro_room1,Mouse PD,Mouse,Blink,,*A buzzing keeps going off in the distant haze of consciousness.*
+intro_room1,Mouse PD,Mouse,Confused,,*A new message notification flashes on your neuro-shell. Work. Sigh.*
+intro_room1,Mouse PD,Mouse,Confused,,Press ESC to pause and open up the interface to your neuro-shell to see your current tasks.
+intro_room1bed,Mouse PD,Mouse,Blink,,"*A few more minutes wouldn't hurt, would it?*"
+intro_room1cat,Mouse PD,Mouse,Happy,,"*Kat, short for Empress Katherine the Great Furbaby, first of her name, remained fast asleep, recharging.*"
+intro_room1cat,Mouse PD,Mouse,Confused,,*You'd finally saved up enough to buy her a few months ago.  It'd cost you a full month's salary on your class C salary.*
+intro_room1cat,Mouse PD,Mouse,Happy,,*LikaCat™ - with realistic sharp claws and the fuzziest of tums.*
+intro_room1cat,Mouse PD,Mouse,Default,,*Coming home to her nuzzling your feet made the late night security shifts tolerable.*
+intro_room1coffee,Mouse PD,Mouse,Confused,,*No amount of caffeine is going to help you stay awake tonight.*
+intro_room1door,Mouse PD,Mouse,Angry,,*You can't just ignore the message from work*
+intro_room1aircon,Mouse PD,Mouse,Default,,*Your HPD worker class C employment contract even includes airconditioning with your apartment.*
+intro_roof1,Mouse PD,Mouse,Default,,*A light drizzle falls over the sleeping city of Horizon. You're struggling to keep your eyes open.*
+intro_roof1,Mouse PD,Mouse,Confused,,*When out of the corner of your eye you notice raindrops distorting in the outline of a person. Thermoptic camo?*
+intro_roof1,Mouse PD,Mouse,Blink,,"Press ""Q"" to activate PING."
+intro_roof2,Mouse PD,Mouse,Confused,,"Hold it, who are you?"
+intro_roof2,unknown,unknown,Happy,,Does it matter?
+intro_roof2,Mouse PD,Mouse,Angry,,You can't be here.
+intro_roof2,unknown,unknown,Confused,,So stop me?
+intro_roof3,unknown,unknown,Angry,,"Damn, that was a spicy hack. Enough of that, thanks. Nap time for you…"
+intro_roof3,Mouse PD,Mouse,Blink,,*Static swells in fills your vision and the world suddenly fades to a silent grey…*
+intro_roof4,Mouse PD,Mouse,Confused,,*Two notification alarms in one night… You come too on the rooftop. That alarm is actually coming from the police heli hovering overhead.*
+intro_roof5,Boss,Boss,Angry,,"Welcome back to reality M. First Thomasin calls off sick, then thieves enter the Allison facility and steal 21 TB of ghost data during a transfer."
+intro_roof4,Mouse PD,Mouse,Confused,,"Boss, what are you doing here?"
+intro_roof5,Boss,Boss,Upset,,"And you, M, let them walk right past."
+intro_roof5,Mouse PD,Mouse,Confused,,I had nothing to do with it…
+intro_roof5,Boss,Boss,Default,,"I just watched the tapes, show you standing there the whole time while the thief walks right past you"
+intro_roof5,Boss,Boss,Default,,It even looks like she stopped and had a chat. Do you deny that you're were colluding with the thief?
+intro_roof5,Mouse PD,Mouse,Confused,,That doesn't make sense.
+intro_roof5,Boss,Boss,Default,,"I hope pay was worth it, because you are under arrest. Your employment at Hyperion PD has been terminated"
+intro_roof5,Mouse PD,Mouse,Confused,,"What, I…"
+intro_roof5,Boss,Boss,Default,,"All property of the HPD, including your HPD provided employee unit and all complementary property within revert immediately to the HPD's ownership"
+intro_roof5,Boss,Boss,Default,,"And as of 30 seconds ago, your social rights have reverted to class D"
+intro_roof5,Boss,Boss,Default,,"Now, if you'd be kind enough to stay still and hold out your hands, these fine security officers need to cuff you."
+intro_roof5,Mouse PD,Mouse,Confused,,"*You know, M, you think to yourself. There is another option. You could always…*"
+intro_roof5,Mouse PD,Mouse,Confused,,"<color=""#990000"">Run!</color>"
+intro_intermission1,Hotdog Vendor,Hotdog Vendor,Happy,,"Take a seat, friend. You look down on your luck."
+intro_intermission1,Hotdog Vendor,Hotdog Vendor,Confused,,Another victim of the corp hegemony?
+intro_intermission1,Mouse,Mouse,Blink,,*You nod.*
+intro_intermission1,Hotdog Vendor,Hotdog Vendor,Default,,Who do you work for?
+intro_intermission1,Mouse,Mouse,Upset,,Did. *You flash your useless HPD ID.*
+intro_intermission1,Hotdog Vendor,Hotdog Vendor,Default,,Of course. Hungry?
+intro_intermission1,Mouse,Mouse,Default,,*You nod again*
+intro_intermission1,Hotdog Vendor,Hotdog Vendor,Confused,,Toppings?
+intro_intermission1,Mouse,Mouse,Blink,,*You shrug.*
+intro_intermission1,Hotdog Vendor,Hotdog Vendor,Happy,,The works then. On the house.
+intro_intermission1,Hotdog Vendor,Hotdog Vendor,Glee,,A good evening starts with a good hotdog friend.
+intro_intermission2,Anarchist,Anarchist,Angry,,"Class C Security, huh. I'd be careful flashing that card around here. I overheard your predicament."
+intro_intermission2,Anarchist,Anarchist,Happy,,"What did you do? Penetration? Diving? Exploiting? Wait, don't tell me. You have the eyes of a solo."
+intro_intermission2,Anarchist,Anarchist,Default,,"I have work for somebody like you. If you're interested, of course... Simple slurp and dash. Walk in, fiddle some slots, walk out."
+intro_intermission2,Anarchist,Anarchist,Happy,,Easy work.
+intro_intermission2,Mouse,Mouse,Confused,,"*At this point, what do you have to lose? You know.*"
+intro_intermission2,Anarchist,Anarchist,Default,,*He slides a note and a memory stick to you across the counter. The note is the name of a corp.*
+intro_intermission2,Anarchist,Anarchist,Happy,,Speak to Salie when you're ready. She can get you in the front door. The rest will be on you.
+intro_intermission2,Anarchist,Anarchist,Default,,"Take everything you can get your hands on. The more, the happier I'll be. Meet me back here once you're done."
+intro_intermission2,Mouse,Mouse,Confused,,Security?
+intro_intermission2,Anarchist,Anarchist,Glee,,*He shrugs.*Do what you need to do.

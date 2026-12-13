@@ -15,7 +15,7 @@ MonoBehaviour:
   id: frag_grenade
   displayName: Frag Grenade
   icon: {fileID: 21300000, guid: 32be48ed2a2b5594bac3a07a9611851b, type: 3}
-  description: 
+  description: 'Pull the pin, aim, and throw as far away from you as you can. Side note, where are you finding frag grenades in this period? '
   randomStats: []
   hideInWiki: 0
   weaponType: 2

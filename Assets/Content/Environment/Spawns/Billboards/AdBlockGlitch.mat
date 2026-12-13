@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: AdBlockGlitch
+  m_Shader: {fileID: 4800000, guid: 81c9f3ea048d4d8abbd3fccf908a7be9, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BlockGap: 0
+    - _BlockSize: 12
+    - _Coherence: 0.8
+    - _Distortion: 0
+    - _FieldContrast: 3
+    - _FieldScale: 4
+    - _FieldSpeed: 0.02
+    - _FrameRate: 2
+    - _MaxHold: 10
+    - _MaxRestart: 16
+    - _MinHold: 3
+    - _MinRestart: 3
+    - _Mosaic: 0
+    - _RevealChance: 0
+    - _Speed: 0
+    - _SubdivideChance: 0.06
+    - _TearAmount: 8
+    - _TearChance: 0.0665
+    m_Colors:
+    - _Color: {r: 0.8, g: 0.8, b: 0.8, a: 1}
+    - _ColorA: {r: 0.7987421, g: 0.7987421, b: 0.7987421, a: 1}
+    - _ColorB: {r: 0.20624998, g: 0.5, b: 0.5, a: 1}
+    - _ColorC: {r: 0.9685534, g: 0.8297296, b: 0.7766701, a: 1}
+    - _ColorD: {r: 1, g: 0.19999999, b: 0.38666648, a: 1}
+    - _ColorWeights: {r: 5, g: 2, b: 3, a: 3}
+    - _GapColor: {r: 0, g: 0, b: 0, a: 1}
+    - _Seed: {r: 0, g: 0, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

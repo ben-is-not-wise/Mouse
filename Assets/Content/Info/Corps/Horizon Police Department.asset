@@ -20,3 +20,5 @@ MonoBehaviour:
   hideInWiki: 0
   slogan: 
   parent: {fileID: 0}
+  background: Horizon's police force. In theory it's a public service; in practice its employees are rented thugs acting as guards and enforcers for Horizon's corps.
+  securityColours: []

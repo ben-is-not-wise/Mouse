@@ -38,6 +38,14 @@ namespace HackedDesign
         {
             this.cts?.Cancel();
             this.cts = new CancellationTokenSource();
+
+            // Don't animate disabled UI (Selectable.interactable == false, or a parent CanvasGroup blocking interaction)
+            if (!IsInteractable())
+            {
+                Text.text = OriginalText;
+                return;
+            }
+
             this.currentTask = PlayTypewriter(cts.Token);
         }
 
@@ -55,11 +63,19 @@ namespace HackedDesign
             onFinish?.Invoke();
         }
 
-        private async Task PlayTypewriter(CancellationToken token)
+        private bool IsInteractable()
+        {
+            var selectable = GetComponentInParent<Selectable>();
+            // Selectable.IsInteractable() also respects parent CanvasGroups
+            return selectable == null || selectable.IsInteractable();
+        }
+
+        private async System.Threading.Tasks.Task PlayTypewriter(CancellationToken token)
         {
             if(Game.Instance.GameSettings.SkipTypewriter)
             {
                 Finish();
+                return;
             }
 
             int tagLevel = 0;
@@ -68,7 +84,7 @@ namespace HackedDesign
             for (int i = 0; i < OriginalText.Length; i++)
             {
                 token.ThrowIfCancellationRequested();
-                await Task.Delay(speed, token);
+                await System.Threading.Tasks.Task.Delay(speed, token);
                 token.ThrowIfCancellationRequested();
 
                 if (OriginalText[i] == '<')

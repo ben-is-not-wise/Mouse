@@ -1,4 +1,4 @@
-
+﻿
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -7,10 +7,10 @@ namespace HackedDesign
 {
     public interface ILevelManager
     {
-        void Generate(int level, int difficulty);
+        void Generate(int level);
         Vector3 GetLevelPlayerSpawnLocation();
         List<EnemySpawn> GetSpawnLocationsOnLevel();
-        List<EnemySpawn> GetSpawnLocationsOnLevel(EnemyType type, int difficulty);
+        List<EnemySpawn> GetSpawnLocationsOnLevel(EnemyType type, int act);
 
         void RainOn();
         void RainOff();
@@ -20,9 +20,10 @@ namespace HackedDesign
 
         ICutscene ShowCutscene(string name, bool cityBg, bool rain, IPlayerController player);
         void SpawnEnemies(int count);
-        ICutscene ShowCutscene(string name, bool randomLevel, int level, int difficulty, bool cityBg, bool rain, IPlayerController player);
+        void SpawnSecurity(int fallbackGuardCount);
+        ICutscene ShowCutscene(string name, bool randomLevel, int level, bool cityBg, bool rain, IPlayerController player);
 
-        ICutscene ShowCutscene(string name, bool randomLevel, bool spawnBase, int level, int difficulty, bool cityBg, bool rain, IPlayerController player);
+        ICutscene ShowCutscene(string name, bool randomLevel, bool spawnBase, int level, bool cityBg, bool rain, IPlayerController player);
     }
     public class Level : AutoSingleton<Level>, ILevelManager
     {
@@ -32,9 +33,9 @@ namespace HackedDesign
         [SerializeField] Transform smog;
         [SerializeField] Transform rain;
         [Header("Prefabs")]
-        [SerializeField] List<Transform> namedRooms;
         [SerializeField] List<GameObject> namedRoomPrefabs;
         [SerializeField] GameObject levelStartPrefab;
+        [SerializeField] GameObject levelExitPrefab;
 
         [Header("Background")]
         [SerializeField] List<GameObject> bg1Prefabs = new List<GameObject>();
@@ -47,13 +48,15 @@ namespace HackedDesign
         [Header("Buildings")]
         [SerializeField] Transform parent;
         [SerializeField] Transform propsParent;
+        [Tooltip("One per Act (element 0 = Act 0); past the end uses the last.")]
         [SerializeField] List<LevelSet> buildingSets = new List<LevelSet>();
         [Header("Settings")]
         [SerializeField] int propCount = 50;
+        [SerializeField] List<SecurityCamera> cameraPrefabs = new List<SecurityCamera>();
 
         private GameObject namedRoom;
         private GameObject levelStart;
-        private int currentDifficulty;
+        private static int CurrentAct => Game.Instance.GameData.Act;
 
         public bool LevelComplete { get; set; }
 
@@ -96,14 +99,13 @@ namespace HackedDesign
         public void RainOff() => this.rain.gameObject.SetActive(false);
         public void RainOn() => this.rain.gameObject.SetActive(true);
 
-        public ICutscene ShowCutscene(string name, bool randomLevel, int level, int difficulty, bool cityBg, bool rain, IPlayerController player) => ShowCutscene(name, randomLevel, false, level, difficulty, cityBg, rain, player);
+        public ICutscene ShowCutscene(string name, bool randomLevel, int level, bool cityBg, bool rain, IPlayerController player) => ShowCutscene(name, randomLevel, false, level, cityBg, rain, player);
 
-        public ICutscene ShowCutscene(string name, bool randomLevel, bool spawnBase,  int level, int difficulty, bool cityBg, bool rain, IPlayerController player)
+        public ICutscene ShowCutscene(string name, bool randomLevel, bool spawnBase, int level, bool cityBg, bool rain, IPlayerController player)
         {
             Clear();
 
             //Random.InitState(level);
-            this.currentDifficulty = difficulty;
 
             if (cityBg)
             {
@@ -121,7 +123,7 @@ namespace HackedDesign
 
                 var buildingX = this.namedRoom.GetWorldBounds().max.x;
 
-                var buildingSet = GetBuildingSet(difficulty);
+                var buildingSet = GetBuildingSet();
 
                 if (buildingSet != null)
                 {
@@ -131,22 +133,23 @@ namespace HackedDesign
 
                     for (int i = 1; i < length; i++)
                     {
-                        buildingX = SpawnBuilding(buildingSet.GetRandomMidBuilding(), buildingX, difficulty);
+                        buildingX = SpawnBuilding(buildingSet.GetRandomMidBuilding(), buildingX, buildingSet);
                     }
 
                     //if (spawnBase)
                     //{
                     //    Debug.Log("spawning base at " + basePos);
 
-                        buildingX = SpawnBuilding(buildingSet.GetRandomBaseBuilding(), buildingX, difficulty);
+                        buildingX = SpawnBuilding(buildingSet.GetRandomBaseBuilding(), buildingX, buildingSet, out var baseBuilding);
+                        SpawnExit();
                     //}
 
                     //for (int i = 1; i <= (length - basePos); i++)
                     //{
-                    //    buildingX = SpawnBuilding(buildingSet.GetRandomMidBuilding(), buildingX, difficulty);
+                    //    buildingX = SpawnBuilding(buildingSet.GetRandomMidBuilding(), buildingX, buildingSet);
                     //}
 
-                    //SpawnBuilding(buildingSet.GetRandomEndBuilding(), buildingX, difficulty);
+                    //SpawnBuilding(buildingSet.GetRandomEndBuilding(), buildingX, buildingSet);
                 }
             }
 
@@ -213,10 +216,9 @@ namespace HackedDesign
             return this.namedRoom.GetComponent<ICutscene>();
         }
 
-        public void Generate(int level, int difficulty)
+        public void Generate(int level)
         {
             Random.InitState(level);
-            this.currentDifficulty = difficulty;
             //Random.seed = level;
 
             SpawnBG1();
@@ -236,11 +238,11 @@ namespace HackedDesign
             //    }
             //});
 
-            var buildingSet = GetBuildingSet(difficulty);
+            var buildingSet = GetBuildingSet();
 
             if (buildingSet != null)
             {
-                var buildingX = SpawnBuilding(buildingSet.GetRandomStartBuilding(), 0, difficulty);
+                var buildingX = SpawnBuilding(buildingSet.GetRandomStartBuilding(), 0, buildingSet);
 
                 var length = buildingSet.GetRandomLength();
 
@@ -248,19 +250,20 @@ namespace HackedDesign
 
                 for (int i = 1; i < length; i++)
                 {
-                    buildingX = SpawnBuilding(buildingSet.GetRandomMidBuilding(), buildingX, difficulty);
+                    buildingX = SpawnBuilding(buildingSet.GetRandomMidBuilding(), buildingX, buildingSet);
                 }
 
                 Debug.Log("spawning base" );
 
-                buildingX = SpawnBuilding(buildingSet.GetRandomBaseBuilding(), buildingX, difficulty);
+                buildingX = SpawnBuilding(buildingSet.GetRandomBaseBuilding(), buildingX, buildingSet, out var baseBuilding);
+                SpawnExit();
 
                 //for (int i = 1; i <= (length - basePos); i++)
                 //{
-                //    buildingX = SpawnBuilding(buildingSet.GetRandomMidBuilding(), buildingX, difficulty);
+                //    buildingX = SpawnBuilding(buildingSet.GetRandomMidBuilding(), buildingX, buildingSet);
                 //}
 
-                //SpawnBuilding(buildingSet.GetRandomEndBuilding(), buildingX, difficulty);
+                //SpawnBuilding(buildingSet.GetRandomEndBuilding(), buildingX, buildingSet);
             }
 
             ClearProps();
@@ -285,17 +288,21 @@ namespace HackedDesign
             }
         }
 
-        private LevelSet GetBuildingSet(int difficulty) => buildingSets.Count == 0 ? null : buildingSets[Mathf.Clamp(difficulty, 0, buildingSets.Count - 1)];
+        /// <summary>The building set for the current Act (GameData.Act).</summary>
+        private LevelSet GetBuildingSet() => buildingSets.Count == 0 ? null : buildingSets[Mathf.Clamp(Game.Instance.GameData.Act, 0, buildingSets.Count - 1)];
 
-        private float SpawnBuilding(GameObject prefab, float xPosition, int difficulty)
+        private float SpawnBuilding(GameObject prefab, float xPosition, LevelSet set) => SpawnBuilding(prefab, xPosition, set, out _);
+
+        private float SpawnBuilding(GameObject prefab, float xPosition, LevelSet set, out GameObject building)
         {
+            building = null;
             if (prefab == null)
             {
                 return xPosition;
             }
 
-            var position = new Vector3(Mathf.Round(xPosition + BuildingDistance(difficulty, xPosition)), Mathf.Round(BuildingHeight(difficulty)), 0);
-            var building = Instantiate(prefab, position, Quaternion.identity, parent);
+            var position = new Vector3(Mathf.Round(xPosition + set.GetRandomGap(xPosition)), set.GetRandomHeight(), 0);
+            building = Instantiate(prefab, position, Quaternion.identity, parent);
 
             // BuildingDistance is a gap measured from xPosition to this building's pivot, but
             // the pivot isn't necessarily at the sprite's left edge - if the sprite extends
@@ -308,6 +315,24 @@ namespace HackedDesign
             }
 
             return building.GetWorldBounds().max.x;
+        }
+
+        private void SpawnExit()
+        {
+            if (levelExitPrefab == null)
+            {
+                Debug.LogWarning("No level exit prefab, skipping exit", this);
+                return;
+            }
+
+            var spawn = GameObject.FindGameObjectWithTag("Respawn");
+            if (spawn == null)
+            {
+                Debug.LogWarning("No Respawn point, skipping exit", this);
+                return;
+            }
+
+            Instantiate(levelExitPrefab, spawn.transform.position, Quaternion.identity, spawn.transform).ClearCloneSuffix();
         }
 
         private void ClearProps()
@@ -333,7 +358,7 @@ namespace HackedDesign
 
                 if (chaseSpawnLocation != null)
                 {
-                    enemyManager.SpawnChase(chaseSpawnLocation, currentDifficulty);
+                    enemyManager.SpawnChase(chaseSpawnLocation, CurrentAct);
                 }
             }
             else
@@ -347,7 +372,7 @@ namespace HackedDesign
                 Debug.Log("Spawning required " + Mathf.Min(count, mustSpawnLocations.Count) + " enemies");
                 for (int i = 0; i < Mathf.Min(count, mustSpawnLocations.Count); i++)
                 {
-                    enemyManager.SpawnRandom(mustSpawnLocations[i], currentDifficulty);
+                    enemyManager.SpawnRandom(mustSpawnLocations[i], CurrentAct);
                 }
 
                 spawns = spawns.Where(s => !s.MustSpawn).ToList();
@@ -356,17 +381,101 @@ namespace HackedDesign
 
                 for (int i = 0; i < Mathf.Min(count, spawns.Count); i++)
                 {
-                    enemyManager.SpawnRandom(spawns[i], currentDifficulty);
+                    enemyManager.SpawnRandom(spawns[i], CurrentAct);
                 }
             }
             else
             {
                 Debug.Log("Skipping enemies", this);
             }
+
         }
 
-        private float BuildingHeight(int difficulty) => Random.Range(-2, 2) * difficulty;
-        private float BuildingDistance(int difficulty, float xPosition) => Random.Range(2f + (xPosition / 300), 8f + (xPosition / 300)) * Mathf.Max(difficulty, 1) + 1;
+
+        /// <summary>
+        /// Stage 4: spend the level's security budget on guards, cameras and traps.
+        /// Falls back to SpawnEnemies(fallbackGuardCount) when no budget is assigned.
+        /// </summary>
+        public void SpawnSecurity(int fallbackGuardCount)
+        {
+            var act = Game.Instance.GameData.Act;
+            var buildingSet = GetBuildingSet();
+            var securityBudget = buildingSet != null ? buildingSet.SecurityBudget : null;
+            if (securityBudget == null)
+            {
+                Debug.LogWarning("No SecurityBudget on the Act " + act + " LevelSet, using flat enemy count", this);
+                SpawnEnemies(fallbackGuardCount);
+                return;
+            }
+
+            enemyManager.Reset();
+            var settings = Game.Instance.GameSettings;
+            var start = GetLevelPlayerSpawnLocation();
+            bool Safe(Vector3 p) => Mathf.Abs(p.x - start.x) > settings.SecuritySafeRadius;
+
+            var total = securityBudget.Points;
+            var spawns = GetSpawnLocationsOnLevel();
+
+            if (settings.SpawnChaser)
+            {
+                var chaseSpawnLocation = spawns.FirstOrDefault(s => s.ChaseSpawn);
+                if (chaseSpawnLocation != null) enemyManager.SpawnChase(chaseSpawnLocation, act);
+            }
+
+            // Guards: must-spawn points first, then the rest (already shuffled).
+            var guardPoints = securityBudget.GuardPoints;
+            var guards = 0;
+            var skippedSafe = 0;
+            if (settings.SpawnEnemies)
+            {
+                foreach (var spawn in spawns.Where(s => !s.ChaseSpawn).OrderByDescending(s => s.MustSpawn))
+                {
+                    if (guardPoints < securityBudget.GuardCost) break;
+                    if (!Safe(spawn.transform.position)) { skippedSafe++; continue; }
+                    if (enemyManager.SpawnRandom(spawn, act) == null) continue;
+                    guardPoints -= securityBudget.GuardCost;
+                    guards++;
+                }
+            }
+            var points = total - guards * securityBudget.GuardCost;
+
+            // Cameras and traps: weighted random pick among what's affordable and has a free spot.
+            var cameraSpots = new Queue<GameObject>(GameObject.FindGameObjectsWithTag(Tags.CameraSpawn).Where(g => Safe(g.transform.position)).OrderBy(_ => Random.value));
+            var bought = new Dictionary<string, int>();
+            var options = new List<(float weight, int cost, System.Action place, string name)>();
+
+            while (true)
+            {
+                options.Clear();
+                if (cameraSpots.Count > 0 && cameraPrefabs.Count > 0 && points >= securityBudget.CameraCost && securityBudget.CameraWeight > 0f)
+                {
+                    options.Add((securityBudget.CameraWeight, securityBudget.CameraCost, () =>
+                    {
+                        var spot = cameraSpots.Dequeue();
+                        var prefab = cameraPrefabs[Random.Range(0, cameraPrefabs.Count)];
+                        Instantiate(prefab, spot.transform.position, Quaternion.identity, spot.transform).gameObject.ClearCloneSuffix();
+                    }, "Camera"));
+                }
+                if (options.Count == 0) break;
+
+                var roll = Random.value * options.Sum(o => o.weight);
+                var pick = options[options.Count - 1];
+                foreach (var o in options)
+                {
+                    if (roll < o.weight) { pick = o; break; }
+                    roll -= o.weight;
+                }
+
+                pick.place();
+                points -= pick.cost;
+                bought[pick.name] = bought.TryGetValue(pick.name, out var n) ? n + 1 : 1;
+            }
+
+            var kit = bought.Count == 0 ? "nothing" : string.Join(", ", bought.Select(kv => $"{kv.Value} {kv.Key}"));
+            Debug.Log($"Security budget ({securityBudget.name}, Act {act}): {total} pts. {guards} guards ({guards * securityBudget.GuardCost} pts), kit: {kit}. "
+                + $"{points} pts unspent, {cameraSpots.Count} camera spots free, {skippedSafe} guard spots in safe zone.", this);
+        }
+
 
         public Vector3 GetLevelPlayerSpawnLocation()
         {
@@ -375,8 +484,44 @@ namespace HackedDesign
             return spawn != null ? spawn.transform.position : Vector3.zero;
         }
 
+        /// <summary>
+        /// The reinforcement door nearest the target that is off-screen, or the nearest door if all are on-screen.
+        /// </summary>
+        #nullable enable
+        public ReinforcementDoor? GetReinforcementDoor(Vector3 target, Camera? camera)
+        {
+            var doors = GameObject.FindGameObjectsWithTag(Tags.ReinforcementDoor)
+                .Select(go => go.GetComponent<ReinforcementDoor>())
+                .Where(d => d != null && d.isActiveAndEnabled)
+                .OrderBy(d => Vector3.SqrMagnitude(d.transform.position - target))
+                .ToList();
+
+            if (doors.Count == 0)
+            {
+                Debug.LogWarning("No ReinforcementDoor in level", this);
+                return null;
+            }
+
+            doors.RemoveAll(d => d.IsLocked);
+            if (doors.Count == 0)
+            {
+                Debug.Log("Every ReinforcementDoor is locked out", this);
+                return null;
+            }
+
+            return doors.FirstOrDefault(d => !IsOnScreen(d.transform.position, camera)) ?? doors[0];
+        }
+
+        private static bool IsOnScreen(Vector3 position, Camera? camera)
+        {
+            if (camera == null) return false;
+            var v = camera.WorldToViewportPoint(position);
+            return v.x >= 0f && v.x <= 1f && v.y >= 0f && v.y <= 1f;
+        }
+#nullable restore
+
         public List<EnemySpawn> GetSpawnLocationsOnLevel() => FindObjectsByType<EnemySpawn>().OrderBy(_ => Random.value).ToList();
-        public List<EnemySpawn> GetSpawnLocationsOnLevel(EnemyType type, int difficulty) => FindObjectsByType<EnemySpawn>().Where(x => x.CanSpawnEnemy(type, difficulty)).OrderBy(_ => Random.value).ToList();
+        public List<EnemySpawn> GetSpawnLocationsOnLevel(EnemyType type, int act) => FindObjectsByType<EnemySpawn>().Where(x => x.CanSpawnEnemy(type, act)).OrderBy(_ => Random.value).ToList();
 
     }
 
@@ -388,5 +533,7 @@ namespace HackedDesign
         public static string Rooftop3 = "Act 0 Rooftop 3";
         public static string MouseStartingRoom1 = "Act 0 Mouse Starting Room 1";
         public static string MouseStartingRoom2 = "Act 0 Mouse Starting Room 2";
+
+        public static string Hotdog1 = "Act 1 Hotdog 1";
     }
 }

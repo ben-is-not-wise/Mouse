@@ -20,3 +20,5 @@ MonoBehaviour:
   hideInWiki: 0
   slogan: Keep them close.
   parent: {fileID: 11400000, guid: c628f06edbeee2b418f322c7667c952f, type: 2}
+  background: Homecoming's home-shrine line. A Tamagura shrine allows families to keep, display and interactive with a relative's ghost.
+  securityColours: []

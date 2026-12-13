@@ -15,14 +15,14 @@ MonoBehaviour:
   id: 
   displayName: 'MATEBA Unica 6 .357 '
   icon: {fileID: 21300000, guid: ff65ed4a4c647cc4e8299277e0b7440a, type: 3}
-  description: 
+  description: 'The MATEBA Unica 6. A relic from the past, but revolvers don''t jam. Packing a .357 magnum wallop. Ammo is rare, so finger off the trigger unless your ghost is whispering to you. '
   randomStats:
   - key: physicalShootDamageMin
     min: 50
     max: 50
     asInt: 1
   - key: physicalShootDamageMax
-    min: 151
+    min: 150
     max: 150
     asInt: 1
   hideInWiki: 0

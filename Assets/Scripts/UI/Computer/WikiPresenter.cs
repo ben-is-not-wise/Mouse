@@ -29,7 +29,6 @@ namespace HackedDesign
         private WikiButton factions;
         private WikiButton weapons;
         private WikiButton components;
-
         private WikiButton hacks;
         private readonly List<WikiButton> items = new List<WikiButton>();
         private readonly List<Item> itemData = new List<Item>();
@@ -171,7 +170,8 @@ namespace HackedDesign
                 InfoCategory.Person => InfoRepository.Instance.People,
                 InfoCategory.Corp => InfoRepository.Instance.Corps,
                 InfoCategory.Faction => InfoRepository.Instance.Factions,
-                InfoCategory.Weapon => InfoRepository.Instance.weapons,
+                InfoCategory.Weapon => InfoRepository.Instance.Weapons,
+                InfoCategory.Hack => InfoRepository.Instance.Hacks,
                 _ => Enumerable.Empty<Item>()
             };
         }

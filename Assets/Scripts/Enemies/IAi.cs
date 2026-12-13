@@ -1,11 +1,11 @@
-﻿#nullable enable
+#nullable enable
 using UnityEngine;
 
 namespace HackedDesign
 {
     public interface IAi
     {
-        IEnemyState CurrentState { get; set; }
+        bool IsAlive { get; }
         CharController Character { get; }
         StatusIcon Icon { get; }
 

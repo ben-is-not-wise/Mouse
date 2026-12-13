@@ -13,6 +13,10 @@ TagManager:
   - PropSpawn
   - TripLaser
   - DoorUp
+  - ReinforcementDoor
+  - CameraSpawn
+  - TrapSpawn
+  - ServerSpawn
   layers:
   - Default
   - TransparentFX
@@ -67,6 +71,9 @@ TagManager:
     locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Interior
+    uniqueID: 3519284117
     locked: 0
   - name: Foreground Level
     uniqueID: 2272701023

@@ -3,7 +3,7 @@ namespace HackedDesign
     public static class ItemStatKeys
     {
         public const string PhysicalShootDamageMin = "physicalShootDamageMin";
-        public const string PhysicalShootDamageMax = "physicalMaxShootDamageMax";
+        public const string PhysicalShootDamageMax = "physicalShootDamageMax";
         public const string PhysicalMeleeDamageMin = "physicalMeleeDamageMin";
         public const string PhysicalMeleeDamageMax = "physicalMeleeDamageMax";
 

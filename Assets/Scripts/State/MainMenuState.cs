@@ -22,6 +22,7 @@ namespace HackedDesign
         {
             mainMenu.StartGame += OnStart;
             mainMenu.SkipGame += OnSkip;
+            mainMenu.IntermissionGame += OnIntermission;
             mainMenu.Options += OnOptions;
             mainMenu.Credits += OnCredits;
             mainMenu.Exit += OnExit;
@@ -41,6 +42,8 @@ namespace HackedDesign
         private void OnStart() => game.NewGame(Game.Instance.GameSettings.SkipStage);
 
         private void OnSkip() => game.NewGame(SkipStage.SkipIntro);
+
+        private void OnIntermission() => game.NewGame(SkipStage.SkipAct0);
 
         private void OnOptions() => Debug.Log("Main Menu Options");
 

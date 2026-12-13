@@ -12,6 +12,9 @@ namespace HackedDesign
     {
         private IGame game;
 
+        [SerializeField, Tooltip("Shown after the intro_room1 dialog, e.g. 'Press {Menu} to pause and open your neuro-shell'.")]
+        private TutorialHint menuHint;
+
         public void ExitRoomInteract()
         {
             if (game.GameData.GameFlags.Contains(GameFlags.AcceptBossMission))
@@ -28,7 +31,15 @@ namespace HackedDesign
         public void Play(IGame game)
         {
             this.game = game;
-            game.DialogManager.ShowDialog("intro_room1", () => { });
+            game.DialogManager.ShowDialog("intro_room1", () =>
+            {
+                if (game.HintManager == null)
+                {
+                    Debug.LogWarning("Act0Room1Behaviour: Game has no HintManager assigned, skipping menu hint", this);
+                    return;
+                }
+                game.HintManager.Show(menuHint);
+            });
         }
 
         public void AirconEvent()
@@ -56,7 +67,11 @@ namespace HackedDesign
             game.DialogManager.ShowDialog("intro_room1coffee", () => { });
         }
 
-        public void Stop(IGame game) => game.DialogManager.HideDialog();
+        public void Stop(IGame game)
+        {
+            game.DialogManager.HideDialog();
+            if (game.HintManager != null && game.HintManager.Current == menuHint) game.HintManager.Hide();
+        }
 
     }
 }

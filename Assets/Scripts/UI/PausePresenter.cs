@@ -14,17 +14,8 @@ namespace HackedDesign.UI
         [SerializeField] private RectTransform contentsMemory;
         [SerializeField] private RectTransform contentsMusic;
         [SerializeField] private RectTransform contentsShutdown;
-        [SerializeField] private Image profilePic;
-        [SerializeField] private Text nameText;
-        [SerializeField] private Text messageText;
 
-        [SerializeField] private ComputerMessage messageItemPrefab;
-
-        [SerializeField] private Transform messagesParent;
-
-
-        private PauseState state = PauseState.None;
-        
+        [SerializeField] private Button declineButton;
 
         public event Action Continue;
         public event Action Exit;
@@ -39,12 +30,6 @@ namespace HackedDesign.UI
             os.changeActions -= Repaint;
         }
 
-        public void Repaint(PauseState state)
-        {
-            this.state = state;
-            Repaint();
-        }
-
         public override void Repaint()
         {
             RepaintContents();
@@ -52,93 +37,33 @@ namespace HackedDesign.UI
 
         public void RepaintContents()
         {
-
+            Debug.Log("repaint contents");
+            declineButton.interactable = Game.Instance.GameData.HasFlag(GameFlags.AcceptBossMission);
             contentsTasks.gameObject.SetActive(os.CurrentTab == OSTab.Tasks);
             contentsInterface.gameObject.SetActive(os.CurrentTab == OSTab.Body);
             contentsStash.gameObject.SetActive(os.CurrentTab == OSTab.Stash);
             contentsMemory.gameObject.SetActive(os.CurrentTab == OSTab.Data);
             contentsMusic.gameObject.SetActive(os.CurrentTab == OSTab.Music);
             contentsShutdown.gameObject.SetActive(os.CurrentTab == OSTab.Shutdown);
-            
-            //ShowMessages();
-
         }
 
-        //private void ClearMessages()
-        //{
-        //    for (int i = 0; i < messagesParent.childCount; i++)
-        //    {
-        //        messagesParent.GetChild(i).gameObject.SetActive(false);
-        //        Destroy(messagesParent.GetChild(i).gameObject);
-        //    }
-        //}
-
-        //private void ShowMessages()
-        //{
-        //    var messages = DialogManager.Instance.CurrentMessages;
-
-        //    ClearMessages();
-
-        //    if (messages != null)
-        //    {
-        //        foreach (var message in messages)
-        //        {
-        //            var m = Instantiate(messageItemPrefab, messagesParent);
-        //            m.Line = message;
-        //            m.clickEvent += ClickMessage;
-        //        }
-        //    }
-        //}
-
-        //private void ShowMessage(DialogLine line)
-        //{
-        //    profilePic.sprite = DialogManager.Instance.GetSpeakerSprite(line);
-        //    nameText.text = line.Speakertitle;
-        //    messageText.text = line.Text;
-        //}
-
-        public void ClickMessage(DialogLine line)
+        public void OnDecline()
         {
-            Debug.Log($"Click message passthrough {line.Subject}");
-            //ShowMessage(line);
+            OnContinue();
         }
 
-        public void MessagesClick()
+        public void OnAccept()
         {
-            state = PauseState.Messages;
-            Repaint();
+            if (!Game.Instance.GameData.HasFlag(GameFlags.AcceptBossMission))
+            {
+                Game.Instance.GameData.AddFlag(GameFlags.AcceptBossMission);
+            }
+            OnContinue();
         }
 
-        public void BoomClick()
-        {
-            state = PauseState.Boom;
-            Repaint();
-        }
-
-        public void CloseClick()
-        {
-            Debug.Log("close click");
-            state = PauseState.None;
-            Repaint();
-        }
-
-        public void AcceptClick()
-        {
-            Game.Instance.GameData.AddFlag(GameFlags.AcceptBossMission);
-            CloseClick();
-        }
-
-        public void ContinueClick() => Continue?.Invoke();
+        public void OnContinue() => Continue?.Invoke();
 
         public void OnExit() => Exit?.Invoke();
 
-        public enum PauseState
-        {
-            None,
-            Boom,
-            Messages
-        }
     }
-
-    
 }

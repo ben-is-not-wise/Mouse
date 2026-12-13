@@ -10,7 +10,7 @@ namespace HackedDesign
     public interface IEnemyManager
     {
         void Reset();
-        EnemyController SpawnRandom(EnemySpawn spawn, int difficulty);
+        EnemyController SpawnRandom(EnemySpawn spawn, int act);
         void UpdateAllBehaviour();
         void UpdateAllFixedBehaviour(IPlayerController player);
         void UpdateAllLateBehaviour();
@@ -48,11 +48,11 @@ namespace HackedDesign
             SetOutside(true);
         }
 
-        public EnemyController SpawnChase(EnemySpawn spawn, int difficulty)
+        public EnemyController SpawnChase(EnemySpawn spawn, int act)
         {
             Debug.Log("Spawning chase enemy at " + spawn.transform.position);
 
-            var enemyPrefab = spawn.GetChaseSpawn(difficulty);
+            var enemyPrefab = spawn.GetChaseSpawn(act);
 
             Debug.Log("spawning " + enemyPrefab.EnemyType);
 
@@ -61,7 +61,7 @@ namespace HackedDesign
             if (enemy == null)
             {
                 enemy = InstantiateChaseEnemy(enemyPrefab, spawn);
-                //enemy = InstantiateNewEnemy(spawn, difficulty);
+                //enemy = InstantiateNewEnemy(spawn, act);
                 pool.Add(enemy);
             }
 
@@ -71,15 +71,15 @@ namespace HackedDesign
 
         }
 
-        public EnemyController SpawnRandom(EnemySpawn spawn, int difficulty)
+        public EnemyController SpawnRandom(EnemySpawn spawn, int act)
         {
             Debug.Log("Spawning enemy at " + spawn.transform.position);
 
-            var prefab = spawn.GetRandomEnemyPrefab(difficulty);
+            var prefab = spawn.GetRandomEnemyPrefab(act);
 
             if (prefab == null)
             {
-                Debug.LogWarning("No enemy prefab for difficulty " + difficulty, spawn);
+                Debug.LogWarning("No enemy prefab for act " + act, spawn);
                 return null;
             }
 
@@ -87,7 +87,7 @@ namespace HackedDesign
 
             if (enemy == null)
             {
-                enemy = InstantiateNewEnemy(prefab, spawn, difficulty);
+                enemy = InstantiateNewEnemy(prefab, spawn, act);
                 pool.Add(enemy);
             }
 
@@ -103,7 +103,7 @@ namespace HackedDesign
             return enemy;
         }
 
-        public EnemyController InstantiateNewEnemy(EnemyController prefab, EnemySpawn spawn, int difficulty)
+        public EnemyController InstantiateNewEnemy(EnemyController prefab, EnemySpawn spawn, int act)
         {
             if (prefab == null)
             {
@@ -114,6 +114,46 @@ namespace HackedDesign
             var enemy = Instantiate(prefab, spawn.transform.position + (Vector3)prefab.EnemySettings.SpawnOffset, Quaternion.identity, spawn.Parent);
             enemy.gameObject.ClearCloneSuffix();
             return enemy;
+        }
+
+        /// <summary>
+        /// Spawns guards at a reinforcement door, already alerted to where Mouse was last seen.
+        /// They are never pooled or reused, so they stay for the rest of the level.
+        /// </summary>
+        public int SpawnReinforcements(ReinforcementDoor door, int count, Vector3 lastKnownPosition)
+        {
+            var spawned = 0;
+            for (int i = 0; i < count; i++)
+            {
+                var prefab = door.GetRandomGuardPrefab();
+                if (prefab == null)
+                {
+                    Debug.LogWarning("Reinforcement door has no guard prefabs", door);
+                    break;
+                }
+
+                var position = door.transform.position + (Vector3)prefab.EnemySettings.SpawnOffset + Vector3.right * (i * door.Spacing);
+                var enemy = Instantiate(prefab, position, Quaternion.identity, door.transform);
+                enemy.gameObject.ClearCloneSuffix();
+                pool.Add(enemy);
+                enemy.Spawn(position);
+                enemy.Alert(lastKnownPosition);
+                spawned++;
+            }
+
+            return spawned;
+        }
+
+        /// <summary>Guards alive and active in the level right now.</summary>
+        public int ActiveCount()
+        {
+            var n = 0;
+            for (int i = 0; i < pool.Count; i++)
+            {
+                var e = pool[i];
+                if (e != null && e.gameObject.activeInHierarchy && e.Character != null && !e.Character.IsDead) n++;
+            }
+            return n;
         }
 
         public EnemyController FindInactiveEnemyForSpawn(EnemyController prefab) =>
@@ -128,24 +168,36 @@ namespace HackedDesign
 
         public void UpdateAllBehaviour()
         {
-            foreach (var enemy in pool.Where(e => e.gameObject.activeInHierarchy))
+            // Index loop over a fixed count: a sighting can spawn reinforcements (adding to pool) mid-loop.
+            var count = pool.Count;
+            for (int i = 0; i < count; i++)
             {
+                var enemy = pool[i];
+                if (enemy == null || !enemy.gameObject.activeInHierarchy) continue;
                 enemy.UpdateBehaviour();
             }
         }
 
         public void UpdateAllFixedBehaviour(IPlayerController player)
         {
-            foreach (var enemy in pool.Where(e => e.gameObject.activeInHierarchy))
+            // Index loop over a fixed count: a sighting can spawn reinforcements (adding to pool) mid-loop.
+            var count = pool.Count;
+            for (int i = 0; i < count; i++)
             {
+                var enemy = pool[i];
+                if (enemy == null || !enemy.gameObject.activeInHierarchy) continue;
                 enemy.FixedUpdateBehaviour(player);
             }
         }
 
         public void UpdateAllLateBehaviour()
         {
-            foreach (var enemy in pool.Where(e => e.gameObject.activeInHierarchy))
+            // Index loop over a fixed count: a sighting can spawn reinforcements (adding to pool) mid-loop.
+            var count = pool.Count;
+            for (int i = 0; i < count; i++)
             {
+                var enemy = pool[i];
+                if (enemy == null || !enemy.gameObject.activeInHierarchy) continue;
                 enemy.LateUpdateBehaviour();
             }
         }

@@ -182,6 +182,21 @@ namespace HackedDesign
         public IReadOnlyList<ItemInstance> ActionSlots => this.characterData.actionSlots;
         public int CurrentActionSlot => this.characterData.currentActionSlot;
 
+        /// <summary>The first installed hack of type T, whether or not it's in the selected action slot. Null if none.</summary>
+        public HackInstance FindHack<T>() where T : Hack => this.characterData.hackSlots.FirstOrDefault(h => h?.definition is T);
+
+        /// <summary>Selects the first action slot holding a hack of type T. Returns false if none is slotted.</summary>
+        public bool SelectActionHack<T>() where T : Hack
+        {
+            int slot = System.Array.FindIndex(this.characterData.actionSlots, a => a is HackInstance h && h.definition is T);
+            if (slot < 0)
+            {
+                return false;
+            }
+            SelectAction(slot);
+            return true;
+        }
+
         public void SelectAction(int slot)
         {
             if (slot < 0 || slot >= this.characterData.actionSlots.Length || this.characterData.actionSlots[slot] == null)
@@ -291,6 +306,13 @@ namespace HackedDesign
 
         public float MaxMomentum => this.characterData.maxMomentum;
 
+        public float SpeedMultiplier { get => this.characterData.speedMultiplier; set => this.characterData.speedMultiplier = Mathf.Max(0f, value); }
+        public float DamageMultiplier { get => this.characterData.damageMultiplier; set => this.characterData.damageMultiplier = Mathf.Max(0f, value); }
+        public float DamageReduction { get => this.characterData.damageReduction; set => this.characterData.damageReduction = Mathf.Clamp01(value); }
+
+        public int ScaleDamage(int damage) => Mathf.RoundToInt(damage * DamageMultiplier);
+        public int ReduceDamage(int damage) => Mathf.RoundToInt(damage * (1f - DamageReduction));
+
         public float PreallocatedEnergy => this.characterData.preallocatedEnergy;
 
         public float Visibility
@@ -334,9 +356,13 @@ namespace HackedDesign
 
         private void Awake() => this.AutoBind(ref characterData);
 
-        public void Reset()
+
+        public void Reset() => Reset(charSettings);
+
+        /// <summary>Reset using a different settings asset, e.g. the debug loadout.</summary>
+        public void Reset(CharacterSettings settings)
         {
-            characterData.Reset(charSettings);
+            characterData.Reset(settings);
             UpdateVisibility(false, false);
             foreach (var instance in characterData.hackSlots)
             {
@@ -355,6 +381,20 @@ namespace HackedDesign
             foreach (var instance in characterData.upgradeSlots)
             {
                 instance?.definition.Apply(this);
+            }
+            foreach (var chip in characterData.chipSlots)
+            {
+                if (chip == null)
+                {
+                    continue;
+                }
+                foreach (var upgrade in chip.definition.Upgrades)
+                {
+                    if (upgrade.EnsureNotNull(nameof(upgrade)))
+                    {
+                        upgrade.Apply(this);
+                    }
+                }
             }
             if (characterData.barrierSlot != null)
             {
@@ -450,6 +490,8 @@ namespace HackedDesign
         public IReadOnlyList<HackInstance> HackSlots => this.characterData.hackSlots;
         public IReadOnlyList<UpgradeInstance> UpgradeSlots => this.characterData.upgradeSlots;
         public BarrierInstance BarrierSlot => this.characterData.barrierSlot;
+        public OSBoard Board => this.characterData.board;
+        public IReadOnlyList<ChipInstance> ChipSlots => this.characterData.chipSlots;
 
         public bool AddItem(Item item)
         {

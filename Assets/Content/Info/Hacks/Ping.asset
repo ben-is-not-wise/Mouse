@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 
   displayName: 
   icon: {fileID: 0}
-  description: 
+  description: Reveal the hack barriers for any nearby enemies.
   randomStats: []
   hideInWiki: 0
   shortName: Ping
@@ -30,3 +30,4 @@ MonoBehaviour:
   waveDuration: 0.5
   waveSortingLayer: Default
   waveSortingOrder: 100
+  category: 2

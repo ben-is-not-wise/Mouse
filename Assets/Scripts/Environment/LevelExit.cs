@@ -1,27 +1,40 @@
-﻿
+#nullable enable
+using System;
 using UnityEngine;
-
 
 namespace HackedDesign
 {
+    // The way out sits at the level's start point. Mouse presses E (interact) to leave,
+    // so spawning inside it doesn't end the level straight away.
+    // The exit only reports that it was used; the current state decides what that means.
+    [RequireComponent(typeof(Interactable))]
     public class LevelExit : MonoBehaviour
     {
-        private void OnTriggerEnter2D(Collider2D collision)
+        [SerializeField] private Interactable? interactable;
+        [SerializeField] private string exitLabel = "Exit";
+        [SerializeField] private string bailLabel = "Bail out? (E again)";
+
+        public static event Action<LevelExit>? Reached;
+
+        void Awake()
         {
-            if (collision.CompareTag(Tags.Player))
-            {
-                CheckLevelComplete();
-            }
+            this.AutoBind(ref interactable);
+            interactable?.interactAction.AddListener(OnInteract);
+            ResetLabel();
         }
 
-        private static void CheckLevelComplete()
+        void OnDestroy() => interactable?.interactAction.RemoveListener(OnInteract);
+
+        private void OnInteract() => Reached?.Invoke(this);
+
+        public void ShowBailPrompt()
         {
-            //FIXME: The current state should locate this object and bind to an event,
-            // instead of using this singleton reference
-            if (Game.Instance.CurrentState.LevelComplete)
-            {
-                Game.Instance.SetStateLevelEnd();
-            }
+            if (interactable != null) interactable.Label = bailLabel;
+        }
+
+        public void ResetLabel()
+        {
+            if (interactable != null) interactable.Label = exitLabel;
         }
     }
 }

@@ -8,7 +8,7 @@ namespace HackedDesign
     [CreateAssetMenu(fileName = "UtilityBrainSettings", menuName = "Mouse/Settings/Utility Brain")]
     public class UtilityBrainSettings : ScriptableObject
     {
-        [SerializeField] private List<UtilityActionType> actions = new() { UtilityActionType.Attack, UtilityActionType.Investigate, UtilityActionType.Patrol };
+        [SerializeField] private List<UtilityActionType> actions = new() { UtilityActionType.Attack, UtilityActionType.Search, UtilityActionType.Investigate, UtilityActionType.Patrol };
         [SerializeField] private float hysteresis = 0.1f;
 
         public UtilityBrain Build()
@@ -29,6 +29,7 @@ namespace HackedDesign
             UtilityActionType.Attack => new AttackAction(),
             UtilityActionType.Advance => new AdvanceAction(),
             UtilityActionType.AutoShoot => new AutoShootAction(),
+            UtilityActionType.Search => new SearchAction(),
             _ => throw new ArgumentOutOfRangeException(nameof(type), type, null),
         };
     }

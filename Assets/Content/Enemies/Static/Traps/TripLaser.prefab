@@ -10,8 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 3044225010076698469}
   - component: {fileID: 5552242454011834085}
-  - component: {fileID: 5458576855800231348}
   - component: {fileID: 6826791445246437917}
+  - component: {fileID: 8270258250716366396}
+  - component: {fileID: 354067666405123469}
   m_Layer: 0
   m_Name: TripLaser
   m_TagString: Untagged
@@ -84,20 +85,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.25, y: 9}
   m_EdgeRadius: 0
---- !u!114 &5458576855800231348
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2134293043065061563}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b8b05a16705081c45b5a4f22a5c4ae57, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  amount: 200
-  damageType: 1
 --- !u!95 &6826791445246437917
 Animator:
   serializedVersion: 7
@@ -120,6 +107,36 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8270258250716366396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2134293043065061563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 084498694f24b174289deabe1218c521, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mouse::HackedDesign.TrapController
+  os: {fileID: 0}
+  hitFX: 1
+  spriteRenderer: {fileID: 0}
+  brokenSprite: {fileID: 0}
+--- !u!114 &354067666405123469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2134293043065061563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c99636452a9731418a56ec344a14887, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mouse::HackedDesign.TripLaser
+  beam: {fileID: 4813252832655753644}
+  rearmSeconds: 3
 --- !u!1 &3992553288854509556
 GameObject:
   m_ObjectHideFlags: 0
@@ -154,7 +171,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7194321983719945219
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -211,6 +228,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &4813252832655753644
 GameObject:
   m_ObjectHideFlags: 0
@@ -245,7 +263,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7254645339135187943
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -302,6 +320,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &5031984536586511071
 GameObject:
   m_ObjectHideFlags: 0
@@ -336,7 +355,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &342878985938715971
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -393,6 +412,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &8420160913208141230
 GameObject:
   m_ObjectHideFlags: 0
@@ -427,7 +447,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5635810563089575077
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -484,3 +504,4 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []

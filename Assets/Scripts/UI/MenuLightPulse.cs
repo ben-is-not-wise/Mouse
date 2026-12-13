@@ -5,7 +5,7 @@ namespace HackedDesign.UI
 {
     public class MenuLightPulse : MonoBehaviour
     {
-        [SerializeField] private Image? image;
+        [SerializeField] private Image image;
         [SerializeField] private float minAlpha = 0.35f;
         [SerializeField] private float maxAlpha = 0.85f;
         [SerializeField] private float speed = 1.0f;

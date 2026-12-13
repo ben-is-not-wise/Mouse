@@ -20,3 +20,5 @@ MonoBehaviour:
   hideInWiki: 0
   slogan: Grounded financials
   parent: {fileID: 0}
+  background: Once a farmers' credit union, now one of Horizon's biggest banks.
+  securityColours: []

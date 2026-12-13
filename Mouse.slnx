@@ -8,5 +8,4 @@
   <Project Path="EPOURP.csproj" />
   <Project Path="Mouse.Utils.csproj" />
   <Project Path="EPOHDRP.csproj" />
-  <Project Path="Assembly-CSharp.csproj" />
 </Solution>

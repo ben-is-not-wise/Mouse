@@ -17,6 +17,8 @@ namespace HackedDesign
             this.hysteresis = hysteresis;
         }
 
+        public IUtilityAction? Current => this.current;
+
         public bool IsForced => this.forced != null && Time.time < this.forcedUntil;
 
         public void Force(IUtilityAction action, float duration)

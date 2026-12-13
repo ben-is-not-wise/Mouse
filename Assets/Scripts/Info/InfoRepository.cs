@@ -8,7 +8,7 @@ namespace HackedDesign
 {
     public class InfoRepository : AutoSingleton<InfoRepository>
     {
-        public List<WeaponSettings> weapons;
+        [SerializeField] private List<WeaponSettings> weapons;
 
         [SerializeField] private List<Person> people;
         [SerializeField] private List<Faction> factions;
@@ -18,6 +18,8 @@ namespace HackedDesign
         public List<Corp> Corps => corps;
         public List<Person> People => people;
         public List<Hack> Hacks => hacks;
+
+        public List<WeaponSettings> Weapons => weapons;
 
         public WeaponSettings GetWeaponByName(string name) => weapons.FirstOrDefault(w => w.name == name);
     }

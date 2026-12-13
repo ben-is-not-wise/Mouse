@@ -1,4 +1,4 @@
-#nullable enable
+﻿#nullable enable
 
 using System.Collections;
 using System.Collections.Generic;
@@ -12,7 +12,7 @@ using UnityEngine.U2D.Animation;
 namespace HackedDesign
 {
 
-    public class CharController : MonoBehaviour, ICharacterExecute
+    public class CharController : MonoBehaviour, ICharacterExecute, IDamageable
     {
         [Header("Actions")]
         [SerializeField] private UnityEvent dieActions;
@@ -33,6 +33,7 @@ namespace HackedDesign
         private SpriteResolver[] spriteResolvers = System.Array.Empty<SpriteResolver>();
         private SpriteRenderer[] bodyRenderers = System.Array.Empty<SpriteRenderer>();
         private readonly List<VisibilityZone> visibilityZones = new();
+        private IndoorOutdoor? indoorOutdoor;
 
         private static readonly Color HiddenColor = new(0.5f, 0.5f, 0.5f, 1f);
 
@@ -102,7 +103,7 @@ namespace HackedDesign
                     crouchSpeed = Settings != null ? Settings.CrouchSpeed : 0, 
                     walk = IsWalking,
                     walkSpeed = Settings != null ? Settings.WalkSpeed : 0,
-                    runSpeed = Settings != null ? Settings.RunSpeed : 0,
+                    runSpeed = (Settings != null ? Settings.RunSpeed : 0) * OperatingSystem.SpeedMultiplier,
                     momentum = OperatingSystem.Momentum,
                     knockback = knockback
                 }
@@ -126,6 +127,7 @@ namespace HackedDesign
         void Awake()
         {
             this.AutoBind(ref operatingSystem);
+            indoorOutdoor = GetComponent<IndoorOutdoor>();
             this.AutoBind(ref body);
             this.AutoBind(ref collider);
             this.AutoBind(ref spriteLibrary);
@@ -394,7 +396,7 @@ namespace HackedDesign
             float? result = null;
             foreach (var zone in this.visibilityZones)
             {
-                if (!zone.IsShadow)
+                if (!zone.IsShadow && AppliesToMe(zone))
                 {
                     result = Mathf.Max(result ?? 0f, zone.Visibility);
                 }
@@ -402,7 +404,11 @@ namespace HackedDesign
             return result;
         }
 
-        private bool InShadow() => this.visibilityZones.Exists(zone => zone != null && zone.IsShadow);
+        private bool InShadow() => this.visibilityZones.Exists(zone => zone != null && zone.IsShadow && AppliesToMe(zone));
+
+        // Indoor zones only affect indoor characters, outdoor zones only outdoor ones.
+        // Characters without IndoorOutdoor count as outdoors.
+        private bool AppliesToMe(VisibilityZone zone) => zone.Indoors == (indoorOutdoor != null && indoorOutdoor.Indoors);
 
         void OnTriggerEnter2D(Collider2D other)
         {
@@ -556,7 +562,7 @@ namespace HackedDesign
         {
             Debug.Log($"take damage {amount}" , this);
             FXPool.Instance.Spawn(settings? settings.HitFX : FXType.EnvHit, contact, direction);
-            OperatingSystem.Health -= amount;
+            OperatingSystem.Health -= OperatingSystem.ReduceDamage(amount);
             if(OperatingSystem.Health > 0 && applyKnockback)
             {
                 ApplyKnockback(direction);

@@ -22,6 +22,9 @@ namespace HackedDesign
         public float momentum = 0.0f;
         public float maxMomentum = 5.0f;
         public float preallocatedEnergy = 2.0f;
+        public float speedMultiplier = 1f;
+        public float damageMultiplier = 1f;
+        public float damageReduction = 0f;
 
         public int kinetic = 1;
         public int digital = 1;
@@ -42,6 +45,8 @@ namespace HackedDesign
         public int currentHackSlot = 0;
 
         public Item[] inventory = new Item[InventorySize];
+        public OSBoard board;
+        public ChipInstance[] chipSlots = new ChipInstance[0];
         public HackInstance[] hackSlots = new HackInstance[HackSlotCount];
         public UpgradeInstance[] upgradeSlots = new UpgradeInstance[UpgradeSlotCount];
         public BarrierInstance barrierSlot;
@@ -60,6 +65,9 @@ namespace HackedDesign
             currentActionSlot = System.Math.Max(0, System.Array.FindIndex(actionSlots, a => a != null));
             maxHealth = settings.StartingHealth;
             maxMomentum = settings.MaxMomentum;
+            speedMultiplier = 1f;
+            damageMultiplier = 1f;
+            damageReduction = 0f;
             momentum = 0.0f;
 
             System.Array.Clear(inventory, 0, inventory.Length);
@@ -73,10 +81,50 @@ namespace HackedDesign
                 inventory[i] = startInventory[i];
             }
 
-            var startHacks = settings.StartingHacks;
-            for (int i = 0; i < startHacks.Count && i < hackSlots.Length; i++)
+            board = settings.StartingBoard;
+            chipSlots = new ChipInstance[board != null ? board.ChipSlots : 0];
+            var startChips = settings.StartingChips;
+            for (int i = 0; i < startChips.Count && i < chipSlots.Length; i++)
             {
-                var loadout = startHacks[i];
+                var loadout = startChips[i];
+                if (loadout == null || loadout.chip == null)
+                {
+                    continue;
+                }
+                var instance = new ChipInstance(loadout.chip);
+                if (loadout.subroutines != null)
+                {
+                    for (int j = 0; j < loadout.subroutines.Length && j < instance.installed.Length; j++)
+                    {
+                        instance.installed[j] = loadout.subroutines[j];
+                    }
+                }
+                chipSlots[i] = instance;
+            }
+
+            var granted = new List<HackInstance>();
+            if (board != null && board.BuiltInHack != null)
+            {
+                granted.Add(new HackInstance(board.BuiltInHack));
+            }
+
+            foreach (var chip in chipSlots)
+            {
+                if (chip == null)
+                {
+                    continue;
+                }
+                foreach (var hack in chip.definition.Hacks)
+                {
+                    if (hack != null)
+                    {
+                        granted.Add(new HackInstance(hack) { installed = chip.installed });
+                    }
+                }
+            }
+
+            foreach (var loadout in settings.StartingHacks)
+            {
                 if (loadout == null || loadout.hack == null)
                 {
                     continue;
@@ -89,8 +137,11 @@ namespace HackedDesign
                         instance.installed[j] = loadout.subroutines[j];
                     }
                 }
-                hackSlots[i] = instance;
+                granted.Add(instance);
             }
+
+            hackSlots = new HackInstance[System.Math.Max(HackSlotCount, granted.Count)];
+            granted.CopyTo(hackSlots);
 
             currentHackSlot = System.Math.Max(0, System.Array.FindIndex(hackSlots, h => h != null));
 

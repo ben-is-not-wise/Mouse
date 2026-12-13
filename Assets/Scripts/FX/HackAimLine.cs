@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 namespace HackedDesign
@@ -152,6 +152,36 @@ namespace HackedDesign
             {
                 this.DrawCross(PixelBatch.ToPixel(lineEnd));
             }
+            this.pixels.End();
+        }
+
+        /// <summary>
+        /// Tutorial: draws a locked line from the origin to a fixed target, ignoring the player's aim.
+        /// Call every frame while it should show.
+        /// </summary>
+        public void RepaintScripted(Interactable target, Transform aimPoint = null)
+        {
+            if (target == null)
+            {
+                this.Hide();
+                return;
+            }
+
+            this.shownFrame = Time.frameCount;
+            this.visible = true;
+
+            Vector2 start = this.Origin;
+            Vector2 lineEnd = aimPoint != null ? aimPoint.position : target.transform.position;
+            if (this.lockedTarget != target)
+            {
+                this.lockedTarget = target;
+                this.lockedAt = Time.time;
+            }
+            this.end = lineEnd;
+
+            this.pixels.Begin();
+            this.DrawDots(start, lineEnd, AimState.Locked);
+            this.DrawBrackets(target, this.bracketColour);
             this.pixels.End();
         }
 

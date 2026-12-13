@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31ca55cd50af2fb4ea376ce93cc46bb2, type: 3}
+  m_Name: Shoot
+  m_EditorClassIdentifier: Mouse::HackedDesign.SfxDefinition
+  clips:
+  - {fileID: 8300000, guid: 2b9dac32b13ec2f44bda17bdcd7ca6c2, type: 3}
+  - {fileID: 8300000, guid: b42cbb10272c6994188546e641006b0e, type: 3}
+  - {fileID: 8300000, guid: 1d82c9b8be92870448c3a0ef794807c7, type: 3}
+  volume: 1
+  volumeJitter: 0.05
+  pitch: 1
+  pitchJitter: 0.05
+  maxVoices: 4
+  cooldown: 0

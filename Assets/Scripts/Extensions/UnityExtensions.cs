@@ -23,7 +23,7 @@ namespace HackedDesign
             if (reference == null)
             {
                 reference ??= monoBehaviour.GetComponent<T>();
-                Debug.LogWarning(nameof(reference) + " was not bound in the editor", monoBehaviour);
+                Debug.LogWarning(nameof(reference) + " on " + monoBehaviour.name + " was not bound in the editor", monoBehaviour);
             }
         }
 

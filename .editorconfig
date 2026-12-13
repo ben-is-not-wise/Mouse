@@ -251,6 +251,9 @@ dotnet_diagnostic.UNT0008.severity = warning
 dotnet_diagnostic.UNT0002.severity = warning
 dotnet_diagnostic.UNT0001.severity = warning
 
+# IDE0130: Namespace does not match folder structure
+dotnet_diagnostic.IDE0130.severity = none
+
 [*.{cs,vb}]
 dotnet_style_operator_placement_when_wrapping = beginning_of_line
 tab_width = 4

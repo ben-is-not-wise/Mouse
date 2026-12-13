@@ -7,6 +7,7 @@ namespace HackedDesign
         public static UtilityBrain Create() => new UtilityBrain(new IUtilityAction[]
         {
             new AttackAction(),
+            new SearchAction(),
             new InvestigateAction(),
             new PatrolAction(),
         });

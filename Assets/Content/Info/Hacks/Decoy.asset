@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c43eb6af31314617864a9d20a57c4f32, type: 3}
+  m_Script: {fileID: 11500000, guid: e10f37b2d51f42febb52e2e341db2b86, type: 3}
   m_Name: Decoy
   m_EditorClassIdentifier: 
   id: DCY
@@ -26,3 +26,4 @@ MonoBehaviour:
   subroutineSlots: 1
   range: 15
   travelSpeed: 500
+  category: 2

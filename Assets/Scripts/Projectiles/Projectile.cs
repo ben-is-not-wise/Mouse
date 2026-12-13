@@ -1,4 +1,4 @@
-using HackedDesign.UI.DamageNumbers;
+﻿using HackedDesign.UI.DamageNumbers;
 using System.Collections;
 using UnityEngine;
 
@@ -121,7 +121,7 @@ namespace HackedDesign
         }
 
         private static bool IsHittable(Collider2D other) =>
-            other.TryGetComponent<CharController>(out _) || other.TryGetComponent<BreakGlass>(out _);
+            other.TryGetComponent<IDamageable>(out _) || other.TryGetComponent<BreakGlass>(out _);
 
         private void Explode()
         {
@@ -135,7 +135,7 @@ namespace HackedDesign
                 {
                     glass.Break(center);
                 }
-                else if (h.TryGetComponent<CharController>(out var targetChar) && targetChar != owner && !targetChar.IsDead)
+                else if (h.TryGetComponent<IDamageable>(out var targetChar) && !ReferenceEquals(targetChar, owner) && !targetChar.IsDead)
                 {
                     var point = h.ClosestPoint(center);
                     targetChar.TakeDamage(damage, point, (Vector3)point - center, true);
@@ -167,7 +167,7 @@ namespace HackedDesign
             {
                 glass.Break(start);
             }
-            else if (hitTransform.TryGetComponent<CharController>(out var targetChar))
+            else if (hitTransform.TryGetComponent<IDamageable>(out var targetChar))
             {
                 if (!targetChar.IsDead)
                 {

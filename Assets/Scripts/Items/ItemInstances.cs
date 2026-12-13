@@ -1,4 +1,5 @@
-using System;
+﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace HackedDesign
@@ -27,6 +28,19 @@ namespace HackedDesign
         {
             this.definition = definition;
             this.installed = new Subroutine[definition != null ? definition.subroutineSlots : 0];
+        }
+    }
+
+    [Serializable]
+    public class ChipInstance : ItemInstance
+    {
+        public Chip definition;
+        public Subroutine[] installed;
+
+        public ChipInstance(Chip definition) : base(definition)
+        {
+            this.definition = definition;
+            this.installed = new Subroutine[definition != null ? definition.SubroutineSlots : 0];
         }
     }
 

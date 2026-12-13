@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c43eb6af31314617864a9d20a57c4f32, type: 3}
+  m_Script: {fileID: 11500000, guid: 42c3cdb3e95e4a0393b78f707f4c3bc8, type: 3}
   m_Name: Lockout
   m_EditorClassIdentifier: 
   id: LCK
@@ -26,3 +26,4 @@ MonoBehaviour:
   subroutineSlots: 1
   range: 15
   travelSpeed: 500
+  category: 1

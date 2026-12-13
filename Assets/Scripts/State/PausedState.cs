@@ -8,11 +8,9 @@ namespace HackedDesign
     {
         private readonly IGame game;
         private readonly PausePresenter pauseMenu;
-        private readonly PausePresenter.PauseState startingState;
 
         public override bool PlayerActionAllowed => false;
         public override bool Battle => false;
-
 
         private float prevTimeScale = 0;
 
@@ -20,14 +18,6 @@ namespace HackedDesign
         {
             this.game = game;
             this.pauseMenu = pauseMenu;
-            this.startingState = PausePresenter.PauseState.None;
-        }
-
-        public PausedState(IGame game, PausePresenter pauseMenu, PausePresenter.PauseState startingState)
-        {
-            this.game = game;
-            this.pauseMenu = pauseMenu;
-            this.startingState = startingState;
         }
 
         public override void Begin()
@@ -35,7 +25,7 @@ namespace HackedDesign
             pauseMenu.Continue += OnContinue;
             pauseMenu.Exit += OnExit;
             pauseMenu.Show();
-            pauseMenu.Repaint(startingState);
+            pauseMenu.Repaint();
             prevTimeScale = Time.timeScale;
             Time.timeScale = 0;
         }

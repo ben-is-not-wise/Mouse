@@ -5,7 +5,7 @@ namespace HackedDesign
     [RequireComponent(typeof(Collider2D))]
     public class BreakGlass: MonoBehaviour
     {
-        [SerializeField] new private Collider2D collider;
+        [SerializeField] private Collider2D collider;
         [SerializeField] private ParticleSystem glassBreakEffect;
         [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private bool breakable = true;

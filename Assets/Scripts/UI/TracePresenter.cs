@@ -6,12 +6,22 @@ namespace HackedDesign.UI
     {
         [SerializeField] private UnityEngine.UI.Text traceLabel;
         [SerializeField] private UnityEngine.UI.Slider traceSlider;
+        [Tooltip("Optional: ghosts saved / max, shown beside the Alarm. Hidden until a server is implanted.")]
+        [SerializeField] private UnityEngine.UI.Text ghostsLabel;
 
-        public void Repaint(CountdownTimer timer)
+        // Shows the raid Alarm level (was the level countdown timer).
+        public void Repaint(int alarm, int maxAlarm)
         {
-            traceLabel.text = timer.Time.ToString("N0");
-            traceSlider.maxValue = timer.InitialTime;
-            traceSlider.value = timer.Time;
+            traceLabel.text = alarm.ToString();
+            traceSlider.maxValue = maxAlarm;
+            traceSlider.value = alarm;
+        }
+
+        public void RepaintGhosts(int saved, int max)
+        {
+            if (ghostsLabel == null) return;
+            ghostsLabel.enabled = max > 0;
+            ghostsLabel.text = $"GHOSTS {saved}/{max}";
         }
     }
 }

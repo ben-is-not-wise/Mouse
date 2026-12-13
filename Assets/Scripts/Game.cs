@@ -1,5 +1,6 @@
-#nullable enable
+﻿#nullable enable
 using HackedDesign.UI;
+using System;
 using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
 
@@ -10,12 +11,13 @@ namespace HackedDesign
         IState CurrentState { get; }
         GameData GameData { get; }
         GameSettings GameSettings { get; }
-        MissionTimer? LevelTimer { get; }
+        RaidState Raid { get; }
         PlayerController Player { get; }
 
         EnemyManager EnemyManager { get; }
 
         DialogManager DialogManager { get; }
+        HintManager HintManager { get; }
 
         Level Level { get; }
         IUIManager UI { get; }
@@ -29,15 +31,13 @@ namespace HackedDesign
         void SetStateAct1IntroCard();
         void SetStateAct2IntroCard();
         void SetStateAct3IntroCard();
-        void SetStateDeath();
         void SetStateIntermission();
-        void SetStateLevelEnd();
+        void SetStateLevelEnd(RaidResult result);
         void SetStateLoadLevel();
         void SetStateMainMenu();
         void SetStateMissionSelect();
         void SetStateOS();
         void SetStatePaused();
-        void SetStatePaused(PausePresenter.PauseState startingState);
         void ResumeFromPause();
         void SetStatePlaying();
         void SetStateQuit();
@@ -55,7 +55,7 @@ namespace HackedDesign
         [field: SerializeField, NotNull] public Level Level { get; private set; } = null!;
         [field: SerializeField, NotNull] public EnemyManager EnemyManager { get; private set; } = null!;
         [field: SerializeField, NotNull] public DialogManager DialogManager { get; private set; } = null!;
-        [SerializeField] private MissionTimer? levelTimer = null;
+        [field: SerializeField, NotNull] public HintManager HintManager { get; private set; } = null!;
         [Header("UI")]
         [SerializeField, NotNull] private UIManager uiManager = null!;
 
@@ -67,7 +67,7 @@ namespace HackedDesign
 
         #region Properties
         public IUIManager UI => uiManager;
-        public MissionTimer? LevelTimer { get => levelTimer; private set => levelTimer = value; }
+        [field: SerializeField] public RaidState Raid { get; private set; } = new();
         public int RandomSeed { get; set; } = 2;
 
         public bool HackMode { get; set; } = false;
@@ -106,19 +106,9 @@ namespace HackedDesign
         public void SetStateAct0LoadTutorialLevel() => CurrentState = new LoadTutorialState(this);
         public void SetStateTestingLevel() => CurrentState = new LoadTestingState(this);
         public void SetStateMainMenu() => CurrentState = new MainMenuState(this, uiManager.MainMenu);
-        public void SetStateDeath() => CurrentState = new DeathState(this);
-        public void SetStateLevelEnd() => CurrentState = new LevelEndState(this);
+        public void SetStateLevelEnd(RaidResult result) => CurrentState = new LevelEndState(this, result);
 
         private IState? suspendedState;
-
-        public void SetStatePaused(PausePresenter.PauseState startingState)
-        {
-            suspendedState = currentState;
-            currentState.Suspend();
-            Debug.Log($"Entering state: {nameof(PausedState)}");
-            currentState = new PausedState(this, uiManager.Pause, startingState);
-            currentState.Begin();
-        }
 
         public void SetStatePaused()
         {
@@ -152,32 +142,29 @@ namespace HackedDesign
             GameData.Reset();
             Player.Reset();
 
+            Debug.Log($"New Game ${Enum.GetName(typeof(SkipStage), stage)}");
+
             Player.Character.OperatingSystem.CurrentMission = 1;
 
             switch(stage)
             {
                 case SkipStage.SkipAct0:
-                    Debug.Log("SkipAct0");
                     SetStateAct1IntroCard();
                     break;
                 case SkipStage.SkipTutLevel:
-                    Debug.Log("SkipTut");
                     SetStateAct0Room2();
                     break;
                 case SkipStage.SkipIntro:
-                    Debug.Log("SkipIntro");
-                    var cutscene = Level.ShowCutscene(Cutscenes.TestingSkyline, true, true, 0, 0, true, true, Player);
+                    var cutscene = Level.ShowCutscene(Cutscenes.TestingSkyline, true, true, 0, true, true, Player);
                     cutscene.Stop(this);
                     Level.Reset();
                     Player.Teleport(Level.GetLevelPlayerSpawnLocation() + Vector3.up);
                     SetStateTestingLevel();
                     break;
                 default:
-                    Debug.Log("Intro");
                     SetStateAct0IntroCard();
                     break;
             }
-            
         }
 
         private void Initialization()

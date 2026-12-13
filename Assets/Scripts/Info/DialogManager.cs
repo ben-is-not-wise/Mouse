@@ -32,7 +32,6 @@ namespace HackedDesign
         private Dictionary<string, List<DialogLine>> dialog = new();
 
         public List<DialogLine> CurrentDialog { get; set; }
-        public List<DialogLine> CurrentMessages { get; set; }
 
         private UnityAction dialogOverCallback;
 
@@ -47,12 +46,6 @@ namespace HackedDesign
         //public Sprite GetSpeakerSprite(DialogLine page) => GetSpeakerSprite(page.Speaker, page.Emotion);
 
         //public Sprite GetSpeakerSprite(string name, string emotion) => speakers.FirstOrDefault(x => x.name == name).GetEmotion(emotion);
-
-        public void SetMessages(string name)
-        { 
-            Debug.Log("Set Messages", this);
-            SetMessagesByName(name);
-        }
 
         public void ShowDialog(string name) => ShowDialog(name, null);
 
@@ -136,8 +129,6 @@ namespace HackedDesign
         #endregion Load
 
         private void GetDialogTitlesByName(string name) => dialog.Select(d => d.Key == name);
-
-        private void SetMessagesByName(string name) => CurrentMessages = dialog[name];
 
         private void SetDialogByName(string name) => CurrentDialog = dialog[name];
 

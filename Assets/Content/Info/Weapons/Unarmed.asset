@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 
   displayName: 
   icon: {fileID: 21300000, guid: 44fa3518ee160da4ca0a6743b35ac7fe, type: 3}
-  description: 
+  description: When all else fails, put your fist in their face. Rapidly.
   randomStats:
   - key: physicalMeleeDamageMin
     min: 20

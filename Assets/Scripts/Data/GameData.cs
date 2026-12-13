@@ -8,17 +8,36 @@ using System.Linq;
 namespace HackedDesign
 {
     [System.Serializable]
-    public class GameData
+    public class GameData : ISerializationCallbackReceiver
     {
         public List<string> GameFlags = new();
 
         public void AddFlag(string flag)
         {
-            if (!Game.Instance.GameData.GameFlags.Contains(flag))
+            if (!GameFlags.Contains(flag))
             {
-                Game.Instance.GameData.GameFlags.Add(flag);
+                GameFlags.Add(flag);
             }
         }
+
+        public bool HasFlag(string flag) => GameFlags.Contains(flag);
+
+        // Tutorial hints already shown on this save. Unity can't serialize a HashSet, so it's
+        // mirrored into seenHintIds around serialization.
+        [SerializeField] private List<string> seenHintIds = new();
+        private HashSet<string> seenHints = new();
+
+        public bool HasSeenHint(string id) => seenHints.Contains(id);
+
+        public void MarkHintSeen(string id) => seenHints.Add(id);
+
+        public void OnBeforeSerialize()
+        {
+            seenHintIds.Clear();
+            seenHintIds.AddRange(seenHints);
+        }
+
+        public void OnAfterDeserialize() => seenHints = new HashSet<string>(seenHintIds);
 
         [SerializeField] private List<DiscoveredInfo> discoveredInfo = new();
 
@@ -38,6 +57,9 @@ namespace HackedDesign
 
         public IEnumerable<string> GetDiscovered(InfoCategory category) => this.discoveredInfo.Where(info => info.Category == category).Select(info => info.Name);
 
+        [Tooltip("Story Act the player is in (0 = Act 0). Picks the security budget, later the level and enemy sets.")]
+        public int Act = 0;
+
         public List<MissionData> completedMissions = new();
         //public List<MissionData> availableMissions = new();
         private MissionData currentMission;
@@ -49,11 +71,12 @@ namespace HackedDesign
         public void Reset()
         {
             this.discoveredInfo.Clear();
+            this.seenHints.Clear();
+            Act = 0;
             CurrentMission = new MissionData()
             {
                 seed = 1,
-                corp = "Ranbow",
-                missionType = MissionType.Infiltrate
+                
             }; 
         }
 
@@ -97,7 +120,10 @@ namespace HackedDesign
     public class MissionData
     {
         public int seed;
-        public string corp;
-        public MissionType missionType;
+        public Mission mission;
+        public MissionState state;
+        public List<string> completedObjectives;
     }
+
+    public enum MissionState : byte { InProgress, Completed, Failed }
 }

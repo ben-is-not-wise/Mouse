@@ -20,3 +20,4 @@ MonoBehaviour:
   hideInWiki: 0
   slogan: The city, handled.
   parent: {fileID: 11400000, guid: 817ecc968756b9944867a734afe0cddc, type: 2}
+  background: 'Sakura''s city-services arm. Kuroko runs Horizon''s transport, utilities and maintenance with a ghost workforce, which makes it the city''s largest employer of the dead.'

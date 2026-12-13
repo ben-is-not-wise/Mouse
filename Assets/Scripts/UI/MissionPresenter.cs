@@ -1,6 +1,5 @@
 ﻿using HackedDesign.UI;
 using System;
-using Unity.VisualScripting;
 using UnityEngine;
 
 namespace HackedDesign.UI
@@ -20,10 +19,10 @@ namespace HackedDesign.UI
         public void Repaint(GameData data)
         {
             var mission = data.CurrentMission;
-            seedText.text = mission.seed.ToHexString();
-            corpText.text = mission.corp;
-            missionTypeText.text = mission.missionType.ToString();
-            descriptionText.text = mission.missionType.ToString();
+            //seedText.text = mission.seed.ToHexString();
+            //corpText.text = mission.corp;
+            //missionTypeText.text = mission.missionType.ToString();
+            //descriptionText.text = mission.missionType.ToString();
         }
 
 

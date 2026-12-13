@@ -9,7 +9,7 @@ namespace HackedDesign
     [RequireComponent(typeof(Collider2D))]
     public class Trap : MonoBehaviour
     {
-        private new Collider2D collider2D;
+        private Collider2D collider2D;
         private Animator animator;
         [SerializeField] private int minAmount = 25;
         [SerializeField] private int maxAmount = 99;

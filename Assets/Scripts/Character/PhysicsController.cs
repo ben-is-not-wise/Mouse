@@ -26,7 +26,7 @@ namespace HackedDesign
         [SerializeField] private Vector2 contactNormal;
 
         [Header("Settings")]
-        [SerializeField] private Transform ledgeDetectionPoint;
+        [SerializeField] private Transform? ledgeDetectionPoint;
         [SerializeField] private Vector3 ledgeOffsetEnd = Vector3.zero;
         [SerializeField] private float wallStickGraceTime = 1f;
 
@@ -47,7 +47,6 @@ namespace HackedDesign
 
         public bool ClimbingLadder => this.climbingLadder;
 
-
         private float fallingTime = 0;
         private float fallingStartY = 0;
         private int jumpPhase;
@@ -59,10 +58,6 @@ namespace HackedDesign
 
         private bool currentlyClimbingLedge = false;
         private bool climbingLadder = false;
-
-        
-
-        
 
         private readonly float jumpAnticipationTime = 0.10f;
         private float jumpAnticipationTimer = 0f;
@@ -81,8 +76,6 @@ namespace HackedDesign
                 body.gravityScale = 0;
                 SetFlying();
             }
-            
-
         }
 
         public void Reset()

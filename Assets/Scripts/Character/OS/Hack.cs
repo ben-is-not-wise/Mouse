@@ -11,11 +11,13 @@ namespace HackedDesign
         [SerializeField] public float puUsage;
         [SerializeField] public float puTime;
         [SerializeField, Range(1, 3)] public int subroutineSlots = 1;
+        [SerializeField] private OSCategory category = OSCategory.Electric;
         [SerializeField] public float range = 10f;
         [Tooltip("Speed of the packet sent down the aim line, in pixels per second. 0 applies the hack instantly.")]
         [SerializeField, Min(0)] private float travelSpeed = 0f;
 
         public float TravelSpeed => this.travelSpeed;
+        public OSCategory Category => this.category;
 
         public virtual bool RequiresTarget => true;
 

@@ -20,3 +20,4 @@ MonoBehaviour:
   hideInWiki: 0
   slogan: 
   parent: {fileID: 0}
+  background: 'A chipmaker outside Sakura. Ruby silicon runs much of Horizon''s terminals, implants and infrastructure.'

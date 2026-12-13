@@ -26,7 +26,7 @@ MonoBehaviour:
   subroutineSlots: 1
   range: 15
   travelSpeed: 200
-  stunDuration: 3
+  duration: 3
   blockedBy: 0000000003000000i
   impact:
     material: {fileID: 0}
@@ -55,3 +55,4 @@ MonoBehaviour:
   blockedTagText: BLOCKED
   blockedTagColour: {r: 0.55, g: 0.55, b: 0.6, a: 1}
   tagOffsetPixels: 4
+  category: 1

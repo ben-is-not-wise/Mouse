@@ -28,6 +28,8 @@ namespace HackedDesign
         [SerializeField] private WeaponSettings? defaultMelee = null;
         [SerializeField] private WeaponSettings? startingGrenade = null;
         [SerializeField] private List<Item> startingInventory = new();
+        [SerializeField] private OSBoard? startingBoard = null;
+        [SerializeField] private List<ChipLoadout> startingChips = new();
         [SerializeField] private List<HackLoadout> startingHacks = new();
         [SerializeField] private List<Upgrade> startingUpgrades = new();
         [SerializeField] private BarrierLoadout? startingBarrier = null;
@@ -72,6 +74,8 @@ namespace HackedDesign
         public WeaponSettings? DefaultMelee => this.defaultMelee;
         public WeaponSettings? StartingGrenade => this.startingGrenade;
         public List<Item> StartingInventory => this.startingInventory;
+        public OSBoard? StartingBoard => this.startingBoard;
+        public List<ChipLoadout> StartingChips => this.startingChips;
         public List<HackLoadout> StartingHacks => this.startingHacks;
         public List<Upgrade> StartingUpgrades => this.startingUpgrades;
         public BarrierLoadout? StartingBarrier => this.startingBarrier;
@@ -103,6 +107,13 @@ namespace HackedDesign
     public class HackLoadout
     {
         public Hack? hack;
+        public Subroutine[] subroutines = new Subroutine[0];
+    }
+
+    [System.Serializable]
+    public class ChipLoadout
+    {
+        public Chip? chip;
         public Subroutine[] subroutines = new Subroutine[0];
     }
 

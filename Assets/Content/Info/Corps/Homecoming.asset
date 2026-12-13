@@ -20,3 +20,5 @@ MonoBehaviour:
   hideInWiki: 0
   slogan: Welcome home.
   parent: {fileID: 11400000, guid: 817ecc968756b9944867a734afe0cddc, type: 2}
+  background: Sakura's consumer arm. Homecoming sells the dead back to their families as companions and household ghosts.
+  securityColours: []

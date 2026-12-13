@@ -18,7 +18,6 @@ namespace HackedDesign
         private static readonly Family[] Families = new[]
         {
             new Family { Name = "Game (IState)", Interface = typeof(IState), ExcludeTypeNames = new string[0] },
-            new Family { Name = "Enemy AI (IEnemyState)", Interface = typeof(IEnemyState), ExcludeTypeNames = new[] { nameof(EnemyUtilityState) } },
             new Family { Name = "Character (ICharacterState)", Interface = typeof(ICharacterState), ExcludeTypeNames = new string[0] },
         };
 

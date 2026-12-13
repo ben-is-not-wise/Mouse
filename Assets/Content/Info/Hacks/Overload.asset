@@ -15,7 +15,7 @@ MonoBehaviour:
   id: OVL
   displayName: Overload
   icon: {fileID: 0}
-  description: A device explodes, stunning or killing guards next to it.
+  description: The targetted device explodes, stunning or killing guards next to it.
   randomStats: []
   hideInWiki: 0
   shortName: Overload
@@ -26,3 +26,31 @@ MonoBehaviour:
   subroutineSlots: 1
   range: 15
   travelSpeed: 500
+  breaks: 00000000i
+  impact:
+    material: {fileID: 0}
+    sortingLayer: Default
+    sortingOrder: 102
+    ringPoints: 16
+    ringStartRadius: 2
+    ringEndRadius: 12
+    ringSteps: 4
+    ringDuration: 0.2
+    ringColour: {r: 1, g: 1, b: 1, a: 1}
+    splitDelay: 0.1
+    splitDuration: 0.2
+    splitMinPixels: 1
+    splitMaxPixels: 3
+    splitColourA: {r: 0.996, g: 0.086, b: 0.286, a: 1}
+    splitColourB: {r: 0.208, g: 0.502, b: 0.502, a: 1}
+    shardCount: 10
+    shardLife: 0.6
+    shardSpeed: 60
+    shardGravity: 240
+    shardBlinkTime: 0.2
+    shardBlinkRate: 15
+  tagText: BREACH
+  blockedTagText: BLOCKED
+  blockedTagColour: {r: 0.55, g: 0.55, b: 0.6, a: 1}
+  tagOffsetPixels: 4
+  category: 0

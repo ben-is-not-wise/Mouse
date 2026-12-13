@@ -93,10 +93,11 @@ namespace HackedDesign
                 return null;
             }
 
+            int act = Application.isPlaying && Game.Instance != null ? Game.Instance.GameData.Act : 0;
             float totalWeight = 0f;
             foreach (var item in weightedPrefabs)
             {
-                totalWeight += item.weight;
+                totalWeight += item.Weight(act);
             }
 
             float randomValue = UnityEngine.Random.Range(0f, totalWeight);
@@ -104,7 +105,7 @@ namespace HackedDesign
             float runningTotal = 0f;
             foreach (var item in weightedPrefabs)
             {
-                runningTotal += item.weight;
+                runningTotal += item.Weight(act);
                 if (randomValue <= runningTotal)
                 {
                     return item.prefab;
@@ -121,5 +122,9 @@ namespace HackedDesign
     {
         public float weight = 1;
         public GameObject prefab;
+        [Tooltip("Optional weight per Act (index = Act). Acts past the end of the list use Weight above.")]
+        public float[] actWeights = new float[0];
+
+        public float Weight(int act) => Mathf.Max(0f, actWeights != null && act >= 0 && act < actWeights.Length ? actWeights[act] : weight);
     }
 }

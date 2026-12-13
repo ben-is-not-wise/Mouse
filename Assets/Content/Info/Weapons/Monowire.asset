@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 
   displayName: 
   icon: {fileID: 0}
-  description: 
+  description: The close quarters weapon for the diserning individual. What it lacks in punch, it makes up for in its ability to overwhelm its target's defenses.
   randomStats:
   - key: physicalMeleeDamageMin
     min: 50
@@ -25,7 +25,9 @@ MonoBehaviour:
     min: 150
     max: 150
     asInt: 1
+  hideInWiki: 0
   weaponType: 0
   minKineticLevel: 0
   longDescription: Monowire
   projectileForce: 13
+  range: 1

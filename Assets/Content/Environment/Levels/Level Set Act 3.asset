@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fdbccd17f414cd9bfb0314c842ca685, type: 3}
+  m_Name: Level Set Act 3
+  m_EditorClassIdentifier: Mouse::HackedDesign.BuildingSet
+  startBuildings:
+  - {fileID: 8131875419712681844, guid: 92fb1777fa30cd64f9491f7c6ff2f5d9, type: 3}
+  midBuildings:
+  - {fileID: 8131875419712681844, guid: 6b59b2d1f1ad8274c9f1bfb80b4d1704, type: 3}
+  - {fileID: 8131875419712681844, guid: d1b8cc94091b8e5489e4dbf2d2929c0e, type: 3}
+  - {fileID: 8131875419712681844, guid: 7c2cb4ec1c1a04948ae399ff441e4fb4, type: 3}
+  - {fileID: 8131875419712681844, guid: dd9557eb36ed48e44aef341fe1812ad3, type: 3}
+  - {fileID: 8131875419712681844, guid: ccfd7d5350ee6484283609a344c6c7af, type: 3}
+  - {fileID: 8131875419712681844, guid: 4b80036b49df9f34aa5f6c51f6f3624c, type: 3}
+  - {fileID: 8131875419712681844, guid: c9e6254690dc1bb469093bfaaaa712d4, type: 3}
+  endBuildings:
+  - {fileID: 8131875419712681844, guid: 1372eac2c3a35e54fb23414a02fcbece, type: 3}
+  baseBuildings:
+  - {fileID: 8131875419712681844, guid: c2103808cfc69da4ab9950e4d4f10992, type: 3}
+  minLength: 5
+  maxLength: 7
+  securityBudget: {fileID: 11400000, guid: 78c9f3dd1af79e64e918d4dbe5e9082b, type: 2}
+  minGap: 3
+  maxGap: 9
+  gapGrowth: 0.0033333334
+  minHeight: -2
+  maxHeight: 1

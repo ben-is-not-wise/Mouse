@@ -26,3 +26,4 @@ MonoBehaviour:
   subroutineSlots: 1
   range: 15
   travelSpeed: 500
+  category: 0

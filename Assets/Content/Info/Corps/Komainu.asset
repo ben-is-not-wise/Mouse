@@ -20,3 +20,4 @@ MonoBehaviour:
   hideInWiki: 0
   slogan: No exceptions.
   parent: {fileID: 11400000, guid: ae73848ad411cd24c90192b8bf8e17f5, type: 2}
+  background: 'Ayatsuri''s security robots. Komainu units are deployed in pairs to guard gates and high-value sites.'

@@ -6,7 +6,7 @@ using UnityEngine.Events;
 namespace HackedDesign
 {
     [RequireComponent(typeof(CharController))]
-    public class EnemyController : MonoBehaviour, IAi
+    public class EnemyController : MonoBehaviour, IAi, IHackable
     {
         [Header("Actions")]
         [SerializeField, NotNull] private UnityAction hitBehaviour;
@@ -17,7 +17,6 @@ namespace HackedDesign
         [SerializeField, NotNull] private Transform? aimPivot = null;
         [Header("Settings")]
         [SerializeField] private EnemyType enemyType;
-        [SerializeField] private bool useUtilityBrain = false;
         [SerializeField] private UtilityBrainSettings? brainSettings = null;
         [SerializeField] private LayerMask lineOfSightMask;
         [SerializeField] private LayerMask movementMask;
@@ -34,26 +33,21 @@ namespace HackedDesign
         private readonly int senseOffset = senseCounter++ % SenseInterval;
         private int senseTick = 0;
 
-        private IEnemyState currentState;
+        private UtilityBrain brain = null!;
+        private bool isAlive = true;
         private bool wasHearingPlayer = false;
         private float lastPerceivedTime = 0f;
         private float nextAlertBroadcast = 0f;
+        private float blindUntil = 0f;
         private float lastSenseTime = 0f;
         private bool detected = false;
         private bool suspicious = false;
         private Vector3 suspiciousPosition;
         private float lastGlimpseTime = 0f;
 
-        public IEnemyState CurrentState
-        {
-            get => this.currentState;
-            set
-            {
-                currentState?.End();
-                currentState = value;
-                currentState?.Begin();
-            }
-        }
+        public bool IsAlive => this.isAlive;
+
+        public IUtilityAction? CurrentAction => this.brain?.Current;
 
         public StatusIcon Icon => characterStatusIcon;
 
@@ -148,9 +142,7 @@ namespace HackedDesign
             this.characterStatusIcon = GetComponentInChildren<StatusIcon>();
             Character.DieActions.AddListener(Die);
             Character.HitActions.AddListener(Hit);
-            CurrentState = useUtilityBrain
-                ? new EnemyUtilityState(this, brainSettings != null ? brainSettings.Build() : DefaultBrain.Create())
-                : new EnemyIdleState(this);
+            this.brain = brainSettings != null ? brainSettings.Build() : DefaultBrain.Create();
         }
 
         void OnDestroy()
@@ -179,7 +171,7 @@ namespace HackedDesign
 
         private void UpdateDetect(IPlayerController player)
         {
-            if (player == null || !CurrentState.IsAlive)
+            if (player == null || !IsAlive)
             {
                 return;
             }
@@ -192,13 +184,13 @@ namespace HackedDesign
 
             CanHearPlayer = player.Character.CanHear(aimPivot.position);
 
-            var hit = InVisionCone(player.Transform.position)
+            var hit = !IsBlind && InVisionCone(player.Transform.position)
                 ? player.Character.CanSee(aimPivot.position, EnemySettings.MaxVisualRange, lineOfSightMask)
                 : null;
 
             var inSight = hit.HasValue && hit.Value.transform != null && hit.Value.transform.CompareTag(Tags.Player);
             var sqrDistance = (player.Transform.position - aimPivot.position).sqrMagnitude;
-            var inProximity = sqrDistance <= EnemySettings.ProximityRange * EnemySettings.ProximityRange;
+            var inProximity = !IsBlind && sqrDistance <= EnemySettings.ProximityRange * EnemySettings.ProximityRange;
             var inTouch = sqrDistance <= EnemySettings.TouchRange * EnemySettings.TouchRange;
 
             UpdateAwareness(player, inSight, inProximity, inTouch);
@@ -225,7 +217,7 @@ namespace HackedDesign
                 var hits = Physics2D.OverlapCircleAll(aimPivot.position, 5f, lineOfSightMask);
                 foreach (var h in hits)
                 {
-                    if (h.CompareTag(Tags.Enemy) && h.TryGetComponent<IAi>(out var ai) && !ai.CurrentState.IsAlive)
+                    if (h.CompareTag(Tags.Enemy) && h.TryGetComponent<IAi>(out var ai) && !ai.IsAlive)
                     {
                         Debug.Log("has seen dead enemies", this);
                         HasSeenDeadEnemies = true;
@@ -296,6 +288,10 @@ namespace HackedDesign
 
             if (awareness >= 1f)
             {
+                if (!this.detected)
+                {
+                    Spotting.Raise(this, player.Transform.position);
+                }
                 this.detected = true;
             }
             else if (awareness < EnemySettings.LoseThreshold)
@@ -331,7 +327,7 @@ namespace HackedDesign
                     continue;
                 }
 
-                if (h.CompareTag(Tags.Enemy) && h.TryGetComponent<IAi>(out var ai) && ai.CurrentState.IsAlive)
+                if (h.CompareTag(Tags.Enemy) && h.TryGetComponent<IAi>(out var ai) && ai.IsAlive)
                 {
                     ai.Alert(position);
                 }
@@ -353,6 +349,12 @@ namespace HackedDesign
         {
             Character.Reset();
             Character.SetStateBattle();
+            if (!this.isAlive)
+            {
+                // Respawned after death: drop the forced DeadAction with a fresh brain.
+                this.isAlive = true;
+                this.brain = brainSettings != null ? brainSettings.Build() : DefaultBrain.Create();
+            }
             lastPerceivedTime = Time.time;
             this.lastSenseTime = Time.time;
             awareness = 0f;
@@ -378,13 +380,13 @@ namespace HackedDesign
                 return;
             }
 
-            CurrentState.UpdateBehaviour(new AiContext()
+            this.brain.Tick(this, new AiContext()
             {
                 name = this.name,
                 position = transform.position,
                 playerPosition = player.Transform.position,
                 playerIsDead = player.Character.IsDead,
-                canHearPlayer = CanHearPlayer || HasBeenAlerted,
+                canHearPlayer = CanHearPlayer || HasBeenAlerted || (IsDistracted && !CanSeePlayer),
                 canSeePlayer = CanSeePlayer,
                 hasSeenPlayer = HasSeenPlayer,
                 hasSeenDeadEnemies = HasSeenDeadEnemies,
@@ -393,7 +395,7 @@ namespace HackedDesign
                 facing = Mathf.RoundToInt(Character.transform.right.x),
                 settings = EnemySettings,
                 playerInFrontOfUs = GetPlayerInFrontOfUs(player),
-                lastKnownPlayerPosition = LastKnownPlayerPosition,
+                lastKnownPlayerPosition = IsDistracted && !CanSeePlayer ? this.distractPosition : LastKnownPlayerPosition,
                 wallInFront = WallInFront,
                 dropInFront = DropInFront,
                 groundDistance = (character.Body && character.Body.Flying) ? GroundDistance : float.PositiveInfinity,
@@ -407,6 +409,18 @@ namespace HackedDesign
 
         public void LateUpdateBehaviour() => Character.Animate();
 
+        private float distractedUntil = 0f;
+        private Vector3 distractPosition;
+
+        public bool IsDistracted => Time.time < this.distractedUntil;
+
+        /// <summary>Draws the guard to look at a position (e.g. a Decoy) unless it can see Mouse.</summary>
+        public void Distract(Vector3 position, float duration)
+        {
+            this.distractPosition = position;
+            this.distractedUntil = Mathf.Max(this.distractedUntil, Time.time + duration);
+        }
+
         public void Alert(Vector3 position)
         {
             LastKnownPlayerPosition = position;
@@ -416,13 +430,17 @@ namespace HackedDesign
 
         public bool Stun(float duration)
         {
-            if (CurrentState is not EnemyUtilityState utility)
+            if (!IsAlive)
             {
                 return false;
             }
-            utility.Stun(duration);
+            this.brain.Force(new StunAction(), duration);
             return true;
         }
+
+        public bool IsBlind => Time.time < this.blindUntil;
+
+        public void Blind(float duration) => this.blindUntil = Mathf.Max(this.blindUntil, Time.time + duration);
 
         private void Hit()
         {
@@ -431,7 +449,8 @@ namespace HackedDesign
 
         private void Die()
         {
-            CurrentState = new EnemyDeadState();
+            this.isAlive = false;
+            this.brain.Force(new DeadAction(), float.PositiveInfinity);
             awareness = 0f;
             this.detected = false;
             this.suspicious = false;

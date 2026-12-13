@@ -183,7 +183,7 @@ MonoBehaviour:
     m_HighlightedColor: {r: 0.71, g: 0.15743476, b: 0.32721728, a: 1}
     m_PressedColor: {r: 0.33, g: 0, b: 0.0928125, a: 1}
     m_SelectedColor: {r: 0.5, g: 0, b: 0.14215684, a: 1}
-    m_DisabledColor: {r: 0.2, g: 0.2, b: 0.2, a: 0.5019608}
+    m_DisabledColor: {r: 0.15, g: 0.15, b: 0.15, a: 0.14901961}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.2
   m_SpriteState:
@@ -228,6 +228,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   text: {fileID: 5238229295631325560}
   speed: 50
+  playOnStart: 0
+  onFinish:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &697612382124720135
 MonoBehaviour:
   m_ObjectHideFlags: 0

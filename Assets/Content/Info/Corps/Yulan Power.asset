@@ -20,3 +20,4 @@ MonoBehaviour:
   hideInWiki: 0
   slogan: Keep them warm.
   parent: {fileID: 11400000, guid: 0de385bb83234f24dae63fa663c84099, type: 2}
+  background: 'Mengpo''s hosting company. Yulan runs the server halls where ghosts are stored when they aren''t working.'

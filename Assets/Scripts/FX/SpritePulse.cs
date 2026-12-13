@@ -2,9 +2,10 @@ using UnityEngine;
 
 namespace HackedDesign
 {
+    [RequireComponent(typeof(SpriteRenderer))]
     public class SpritePulse : MonoBehaviour
     {
-        [SerializeField] private SpriteRenderer? spriteRenderer;
+        [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private float minAlpha = 0.35f;
         [SerializeField] private float maxAlpha = 0.85f;
         [SerializeField] private float speed = 1.0f;
@@ -13,7 +14,7 @@ namespace HackedDesign
         {
             if (this.spriteRenderer == null)
             {
-                this.spriteRenderer = this.GetComponent<SpriteRenderer>();
+                this.spriteRenderer = GetComponent<SpriteRenderer>();
             }
         }
 

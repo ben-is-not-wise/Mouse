@@ -20,3 +20,4 @@ MonoBehaviour:
   hideInWiki: 0
   slogan: 
   parent: {fileID: 0}
+  background: 'A materials company outside Sakura. Tetriamond makes the superconductors behind Horizon''s power grid, maglev lines and server farms.'

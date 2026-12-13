@@ -1,4 +1,4 @@
-#nullable enable
+﻿#nullable enable
 using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -201,7 +201,7 @@ namespace HackedDesign
         public void Die()
         {
             Targeter.ShowTarget(Vector3.zero, false, false);
-            Game.SetStateDeath();
+            Game.SetStateLevelEnd(RaidResult.Dead);
         }
 
         public void UpdateSitBehaviour()
@@ -391,6 +391,46 @@ namespace HackedDesign
             {
                 Debug.Log($"Hack {hack.definition.name} failed: {result}");
             }
+        }
+
+        /// <summary>
+        /// Tutorial gate: fires Ping only if the Ping action was pressed this frame. Ignores all other input.
+        /// </summary>
+        public bool TryTutorialPing()
+        {
+            if (pingAction == null || !pingAction.WasPressedThisFrame())
+            {
+                return false;
+            }
+
+            TryHack(Character.OperatingSystem.PingHack);
+            return true;
+        }
+
+        /// <summary>
+        /// Tutorial gate: shows a scripted aim line to a fixed target and fires the active hack at it
+        /// when Secondary is pressed. Ignores the player's aim and all other input.
+        /// </summary>
+        public bool TryTutorialHack(Interactable target, Transform? aimPoint = null)
+        {
+            if (HackAimLine != null)
+            {
+                HackAimLine.RepaintScripted(target, aimPoint);
+            }
+
+            if (secondaryAction == null || !secondaryAction.WasPressedThisFrame())
+            {
+                return false;
+            }
+
+            var result = Character.OperatingSystem.TriggerHack(Character.OperatingSystem.ActiveActionHack ?? Character.OperatingSystem.FindHack<Breaker>(), target, this, HackAimLine);
+            if (result != HackResult.Success)
+            {
+                Debug.Log($"Tutorial hack failed: {result}");
+                return false;
+            }
+
+            return true;
         }
 
         private bool IsActionType(WeaponType type) => Character.OperatingSystem.ActiveActionWeapon?.definition.weaponType == type;

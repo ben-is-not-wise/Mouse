@@ -45,12 +45,13 @@ GameObject:
   - component: {fileID: 1067899732512914277}
   - component: {fileID: 7530977765874885625}
   - component: {fileID: 1775352507186080575}
+  - component: {fileID: 8383627098976381556}
+  - component: {fileID: 7146917785117139825}
+  - component: {fileID: 1067484614043394755}
   - component: {fileID: -3612888876117353864}
   - component: {fileID: 7211875260852719595}
   - component: {fileID: 1142321386509273071}
   - component: {fileID: 1966604536625893079}
-  - component: {fileID: 7146917785117139825}
-  - component: {fileID: 8383627098976381556}
   - component: {fileID: 6642574457438703595}
   - component: {fileID: -2046444078017218595}
   - component: {fileID: 4007177421103603386}
@@ -164,6 +165,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 2240
   enemySettings: {fileID: 11400000, guid: d49d56b171e7756488de19469f613b0b, type: 2}
+  awareness: 0
 --- !u!114 &1067899732512914277
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -189,7 +191,6 @@ MonoBehaviour:
   collider: {fileID: 7211875260852719595}
   head: {fileID: 4923303347849868303}
   ghost: {fileID: 0}
-  shadow: {fileID: 0}
   spriteLibrary: {fileID: -2046444078017218595}
   settings: {fileID: 11400000, guid: ba6230f8c35d06a4cbc20230c7c01c2c, type: 2}
   wardrobe: []
@@ -243,6 +244,53 @@ MonoBehaviour:
   ledgeDetectionPoint: {fileID: 0}
   ledgeOffsetEnd: {x: 0, y: 0, z: 0}
   wallStickGraceTime: 1
+--- !u!114 &8383627098976381556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5781068085863188074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef51b573fb8937642a1b2c74b7143ca3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlinable: {fileID: 1966604536625893079}
+  interactAction:
+    m_PersistentCalls:
+      m_Calls: []
+  os: {fileID: 4081725381104033010}
+  label: Police Guard
+  repeatable: 1
+  gameFlag: 
+  interactionType: 3
+--- !u!114 &7146917785117139825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5781068085863188074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 034bc47afcbf5e141a58d5c20b7808e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1067484614043394755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5781068085863188074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 208cf442382d941468ce3e7013de769d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mouse::HackedDesign.IndoorOutdoor
+  interiorLayer: Interior
+  startIndoors: 0
 --- !u!50 &-3612888876117353864
 Rigidbody2D:
   serializedVersion: 5
@@ -381,39 +429,6 @@ MonoBehaviour:
     fillPass:
       shader: {fileID: 0}
       serializedProperties: []
---- !u!114 &7146917785117139825
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5781068085863188074}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 034bc47afcbf5e141a58d5c20b7808e4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &8383627098976381556
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5781068085863188074}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef51b573fb8937642a1b2c74b7143ca3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  outlinable: {fileID: 1966604536625893079}
-  interactAction:
-    m_PersistentCalls:
-      m_Calls: []
-  os: {fileID: 4081725381104033010}
-  label: Police Guard
-  repeatable: 1
-  gameFlag: 
-  interactionType: 3
 --- !u!114 &6642574457438703595
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -9,7 +9,10 @@ namespace HackedDesign
         public string slogan;
         [Tooltip("Owning corp. Leave empty for a root brand such as Sakura.")]
         public Corp parent;
+        [TextArea, Tooltip("Out-of-world summary for the player: what this corp actually does.")]
+        public string background;
 
         public override InfoCategory InfoCategory => InfoCategory.Corp;
     }
+
 }

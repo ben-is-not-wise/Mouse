@@ -106,6 +106,7 @@ namespace HackedDesign
         EnvHit,
         Machine,
         FragGrenade,
-        ElectricGrenade
+        ElectricGrenade,
+        ElectricHit
     }
 }

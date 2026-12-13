@@ -20,3 +20,4 @@ MonoBehaviour:
   hideInWiki: 0
   slogan: A happy house is a looked-after house.
   parent: {fileID: 11400000, guid: 27fc7f667edaa474584d595b5c84b68d, type: 2}
+  background: 'Kuroko''s building-systems company. Zashiki ghosts run lifts, doors, climate and lighting in Horizon''s towers, so every building is quietly staffed.'

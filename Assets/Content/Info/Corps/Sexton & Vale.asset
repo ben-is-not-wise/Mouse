@@ -20,3 +20,4 @@ MonoBehaviour:
   hideInWiki: 0
   slogan: Protecting your legacy since 2045.
   parent: {fileID: 11400000, guid: 9488bcec565c84944b0fbb3a16be1d72, type: 2}
+  background: 'Tenure''s law firm. Sexton & Vale handles wills, estates and the legal ownership of ghosts, usually in the corp''s favour.'

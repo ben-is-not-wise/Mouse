@@ -1,17 +1,16 @@
 ﻿
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
-using UnityEngine.Jobs;
+using UnityEngine.Serialization;
 
 namespace HackedDesign
 {
     public class EnemySpawn : MonoBehaviour
     {
         [SerializeField] private Transform parent;
-        [SerializeField] private List<EnemySpawnSet> difficultyLevels = new();
-        [SerializeField] private List<Trap> traps = new();
-        [SerializeField] private List<GameObject> props = new();
+        [Tooltip("One per Act (element 0 = Act 0); past the end uses the last.")]
+        [SerializeField, FormerlySerializedAs("difficultyLevels")] private List<EnemySpawnSet> actSets = new();
+
         [SerializeField] private bool mustSpawn = false;
         [SerializeField] private bool chaseSpawn = false;
 
@@ -20,34 +19,28 @@ namespace HackedDesign
 
         public Transform Parent => parent ?? transform.parent;
 
-        public bool CanSpawnEnemy(EnemyType enemyType, int difficulty)
+        public bool CanSpawnEnemy(EnemyType enemyType, int act)
         {
-            var set = GetSpawnSet(difficulty);
+            var set = GetSpawnSet(act);
             return set != null && set.CanSpawnEnemy(enemyType);
         }
 
-        public EnemyController GetRandomEnemyPrefab(int difficulty)
+        public EnemyController GetRandomEnemyPrefab(int act)
         {
-            var set = GetSpawnSet(difficulty);
+            var set = GetSpawnSet(act);
             return set == null ? null : set.GetRandomEnemyPrefab();
         }
 
-        public EnemyController GetChaseSpawn(int difficulty)
+        public EnemyController GetChaseSpawn(int act)
         {
-            var set = GetSpawnSet(difficulty);
+            var set = GetSpawnSet(act);
             return set.GetChaseEnemyPrefab();
         }
 
-        private EnemySpawnSet GetSpawnSet(int difficulty)
+        private EnemySpawnSet GetSpawnSet(int act)
         {
-            return difficultyLevels.Count == 0 ? null : difficultyLevels[Mathf.Clamp(difficulty, 0, difficultyLevels.Count - 1)];
+            return actSets.Count == 0 ? null : actSets[Mathf.Clamp(act, 0, actSets.Count - 1)];
         }
-
-        public bool CanSpawnProp(string name) => props.Any(prop => prop.name == name);
-
-        public GameObject GetRandomProp() => props.Count == 0 ? null : props[Random.Range(0, props.Count)];
-
-        public Trap GetRandomTrap() => traps.Count == 0 ? null : traps[Random.Range(0, traps.Count)];
 
     }
 }

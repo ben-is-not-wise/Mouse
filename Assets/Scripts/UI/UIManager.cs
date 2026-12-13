@@ -13,6 +13,7 @@ namespace HackedDesign.UI
         PausePresenter? OS { get; }
         TracePresenter? Trace { get; }
         DialogPresenter? Dialog { get; }
+        HintPresenter? Hint { get; }
         MissionPresenter? Mission { get; }
         TargetPresenter? Target { get; }
         ActPresenter? Act0 { get; }
@@ -34,6 +35,7 @@ namespace HackedDesign.UI
         [SerializeField] private PausePresenter? osPresenter = null;
         [SerializeField] private TracePresenter? tracePresenter = null;
         [SerializeField] private DialogPresenter? dialogPresenter = null;
+        [SerializeField] private HintPresenter? hintPresenter = null;
         [SerializeField] private MissionPresenter? missionPresenter = null;
         [SerializeField] private TargetPresenter? targetPresenter = null;
         [SerializeField] private ActPresenter? act0Presenter = null;
@@ -51,6 +53,7 @@ namespace HackedDesign.UI
         public PausePresenter? OS => osPresenter;
         public TracePresenter? Trace => tracePresenter;
         public DialogPresenter? Dialog => dialogPresenter;
+        public HintPresenter? Hint => hintPresenter;
         public MissionPresenter? Mission => missionPresenter;
         public TargetPresenter? Target => targetPresenter;
         public ActPresenter? Act0 => act0Presenter;
@@ -68,6 +71,7 @@ namespace HackedDesign.UI
             osPresenter.HideIfValid(this, nameof(osPresenter));
             tracePresenter.HideIfValid(this, nameof(tracePresenter));
             dialogPresenter.HideIfValid(this, nameof(dialogPresenter));
+            hintPresenter.HideIfValid(this, nameof(hintPresenter));
             missionPresenter.HideIfValid(this, nameof(missionPresenter));
             targetPresenter.HideIfValid(this, nameof(targetPresenter));
             act0Presenter.HideIfValid(this, nameof(act0Presenter));

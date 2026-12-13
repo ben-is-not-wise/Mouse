@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e334caa9d14a4341a0f638704c73f42, type: 3}
+  m_Name: Security Budget Act 3
+  m_EditorClassIdentifier: Mouse::HackedDesign.SecurityBudget
+  pointsPerDifficulty: 140000001e0000002800000032000000i
+  guardShare: 0.5
+  guardCost: 3
+  cameraCost: 2
+  cameraWeight: 1
+  traps:
+  - prefab: {fileID: 8722118470012189392, guid: 0bf4fff49e66e444695f42457c49cd51, type: 3}
+    cost: 1
+    minDifficulty: 0
+    weight: 0
+  - prefab: {fileID: 2134293043065061563, guid: 9aaf2a47bdf65ee4b939746db8ea5e44, type: 3}
+    cost: 1
+    minDifficulty: 0
+    weight: 0
+  - prefab: {fileID: 8617114173944003489, guid: dfae0faeb6a9bd647a1d5bad643a9e1c, type: 3}
+    cost: 1
+    minDifficulty: 0
+    weight: 0

@@ -17,10 +17,10 @@ MonoBehaviour:
   showDamageNumbers: 1
   shatterMagnitude: 10
   interactDistance: 2
-  defaultLevelTime: 256
-  knockbackAmount: 1
-  knockbackTime: 0.2
-  knockbackFreezeTime: 0.2
   spawnEnemies: 1
   spawnChaser: 0
   skipTypewriter: 0
+  guardsPerAlarm: 1
+  alarmCooldown: 10
+  useDebugLoadout: 1
+  debugLoadout: {fileID: 11400000, guid: 5259390fbded466ba325252d92812654, type: 2}

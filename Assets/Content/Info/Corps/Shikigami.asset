@@ -20,3 +20,4 @@ MonoBehaviour:
   hideInWiki: 0
   slogan: Summoned in seconds. Loyal for ever.
   parent: {fileID: 11400000, guid: ae73848ad411cd24c90192b8bf8e17f5, type: 2}
+  background: 'Ayatsuri''s drone line. Shikigami drones handle deliveries, inspection and patrols, each one piloted by a grafted ghost.'

@@ -19,6 +19,7 @@ namespace HackedDesign.UI
         public event Action StartGame;
 
         public event Action SkipGame;
+        public event Action IntermissionGame;
         public event Action Options;
         public event Action Credits;
         public event Action Exit;
@@ -26,6 +27,8 @@ namespace HackedDesign.UI
         public void OnStart() => StartGame?.Invoke();
 
         public void OnSkip() => SkipGame?.Invoke();
+
+        public void OnIntermission() => IntermissionGame?.Invoke();
 
         public void OnOptions()
         {
