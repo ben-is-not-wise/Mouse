@@ -14,7 +14,7 @@
 
         public override void Begin()
         {
-            var cutscene = game.Level.ShowCutscene(Cutscenes.Rooftop1, true, 0, true, true, game.Player);
+            var cutscene = game.Level.ShowCutscene(Cutscenes.Rooftop1, true, true, true, game.Player);
             game.Level.Reset();
             game.Player.Character.ExecuteCommand(new OutfitSwapCommand("PD"));
             game.Player.Teleport(game.Level.GetLevelPlayerSpawnLocation());

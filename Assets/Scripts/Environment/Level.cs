@@ -21,9 +21,9 @@ namespace HackedDesign
         ICutscene ShowCutscene(string name, bool cityBg, bool rain, IPlayerController player);
         void SpawnEnemies(int count);
         void SpawnSecurity(int fallbackGuardCount);
-        ICutscene ShowCutscene(string name, bool randomLevel, int level, bool cityBg, bool rain, IPlayerController player);
+        ICutscene ShowCutscene(string name, bool randomLevel, bool cityBg, bool rain, IPlayerController player);
 
-        ICutscene ShowCutscene(string name, bool randomLevel, bool spawnBase, int level, bool cityBg, bool rain, IPlayerController player);
+        ICutscene ShowCutscene(string name, bool randomLevel, bool spawnBase, bool cityBg, bool rain, IPlayerController player);
     }
     public class Level : AutoSingleton<Level>, ILevelManager
     {
@@ -51,7 +51,6 @@ namespace HackedDesign
         [Tooltip("One per Act (element 0 = Act 0); past the end uses the last.")]
         [SerializeField] List<LevelSet> buildingSets = new List<LevelSet>();
         [Header("Settings")]
-        [SerializeField] int propCount = 50;
         [SerializeField] List<SecurityCamera> cameraPrefabs = new List<SecurityCamera>();
 
         private GameObject namedRoom;
@@ -99,13 +98,11 @@ namespace HackedDesign
         public void RainOff() => this.rain.gameObject.SetActive(false);
         public void RainOn() => this.rain.gameObject.SetActive(true);
 
-        public ICutscene ShowCutscene(string name, bool randomLevel, int level, bool cityBg, bool rain, IPlayerController player) => ShowCutscene(name, randomLevel, false, level, cityBg, rain, player);
+        public ICutscene ShowCutscene(string name, bool randomLevel, bool cityBg, bool rain, IPlayerController player) => ShowCutscene(name, randomLevel, false, cityBg, rain, player);
 
-        public ICutscene ShowCutscene(string name, bool randomLevel, bool spawnBase, int level, bool cityBg, bool rain, IPlayerController player)
+        public ICutscene ShowCutscene(string name, bool randomLevel, bool spawnBase, bool cityBg, bool rain, IPlayerController player)
         {
             Clear();
-
-            //Random.InitState(level);
 
             if (cityBg)
             {
@@ -155,7 +152,6 @@ namespace HackedDesign
 
             ClearProps();
             //SpawnProps(propCount);
-            //SpawnTraps(5 * difficulty);
 
 
             //var spawn = this.namedRoom.transform.Find("Spawn");
@@ -268,7 +264,6 @@ namespace HackedDesign
 
             ClearProps();
             //SpawnProps(propCount);
-            //SpawnTraps(5 * difficulty);
         }
 
         private void SpawnBG1() => SpawnBG(bg1Prefabs, bg1Parent);
@@ -393,7 +388,7 @@ namespace HackedDesign
 
 
         /// <summary>
-        /// Stage 4: spend the level's security budget on guards, cameras and traps.
+        /// Stage 4: spend the level's security budget on guards and cameras.
         /// Falls back to SpawnEnemies(fallbackGuardCount) when no budget is assigned.
         /// </summary>
         public void SpawnSecurity(int fallbackGuardCount)
@@ -439,7 +434,7 @@ namespace HackedDesign
             }
             var points = total - guards * securityBudget.GuardCost;
 
-            // Cameras and traps: weighted random pick among what's affordable and has a free spot.
+            // Cameras: weighted random pick among what's affordable and has a free spot.
             var cameraSpots = new Queue<GameObject>(GameObject.FindGameObjectsWithTag(Tags.CameraSpawn).Where(g => Safe(g.transform.position)).OrderBy(_ => Random.value));
             var bought = new Dictionary<string, int>();
             var options = new List<(float weight, int cost, System.Action place, string name)>();

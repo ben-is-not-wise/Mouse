@@ -12,7 +12,7 @@ namespace HackedDesign
         [SerializeField] private List<GameObject> baseBuildings = new();
         [SerializeField] private int minLength = 20;
         [SerializeField] private int maxLength = 20;
-        [Tooltip("Guards, cameras and traps a level in this set can buy. Empty = flat guard count, no cameras.")]
+        [Tooltip("Guards and cameras a level in this set can buy. Empty = flat guard count, no cameras.")]
         [SerializeField] private SecurityBudget securityBudget;
 
 

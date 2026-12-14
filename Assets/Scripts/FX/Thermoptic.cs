@@ -4,7 +4,7 @@ namespace HackedDesign
 {
     public class Thermoptic: MonoBehaviour
     {
-        [SerializeField] new private Renderer renderer;
+        [SerializeField] private Renderer renderer;
         [SerializeField] private Material defaultMaterial = null;
         [SerializeField] private Material thermopticMaterial = null;
 

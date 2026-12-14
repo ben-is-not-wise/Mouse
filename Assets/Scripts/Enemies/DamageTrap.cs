@@ -1,14 +1,19 @@
-﻿using HackedDesign.UI.DamageNumbers;
+using HackedDesign.UI.DamageNumbers;
 using System.Collections;
 
 using UnityEngine;
 
 namespace HackedDesign
 {
-    [RequireComponent(typeof(Animator))]
+    /// <summary>
+    /// Contact damage trap (Broken Wires, mines): hurts Mouse on touch while its TrapController is active,
+    /// so shooting it or a Crash turns it off. Replaces the old standalone Trap class (same script GUID).
+    /// </summary>
+    [RequireComponent(typeof(TrapController))]
     [RequireComponent(typeof(Collider2D))]
-    public class Trap : MonoBehaviour
+    public class DamageTrap : MonoBehaviour
     {
+        private TrapController trap;
         private Collider2D collider2D;
         private Animator animator;
         [SerializeField] private int minAmount = 25;
@@ -18,12 +23,14 @@ namespace HackedDesign
 
         private void Awake()
         {
+            trap = GetComponent<TrapController>();
             collider2D = GetComponent<Collider2D>();
             animator = GetComponent<Animator>();
         }
 
         void OnTriggerEnter2D(Collider2D other)
         {
+            if (!trap.IsActive) return;
             if (other.CompareTag(Tags.Player) && other.TryGetComponent<PlayerController>(out var player))
             {
                 var hit = collider2D.ClosestPoint(other.transform.position);

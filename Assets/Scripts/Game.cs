@@ -155,7 +155,7 @@ namespace HackedDesign
                     SetStateAct0Room2();
                     break;
                 case SkipStage.SkipIntro:
-                    var cutscene = Level.ShowCutscene(Cutscenes.TestingSkyline, true, true, 0, true, true, Player);
+                    var cutscene = Level.ShowCutscene(Cutscenes.TestingSkyline, true, true, true, true, Player);
                     cutscene.Stop(this);
                     Level.Reset();
                     Player.Teleport(Level.GetLevelPlayerSpawnLocation() + Vector3.up);
