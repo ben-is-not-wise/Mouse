@@ -37,12 +37,12 @@ Material:
     - _MinInterval: 5
     - _QuickFlickChance: 0.1
     m_Colors:
-    - _BuildingColor: {r: 0, g: 0, b: 0, a: 1}
+    - _BuildingColor: {r: 0.07058824, g: 0.22745098, b: 0.3137255, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _GridOffset: {r: 24, g: 2, b: 0, a: 0}
     - _KeyColor: {r: 1, g: 0, b: 1, a: 1}
     - _Seed: {r: 0, g: 0, b: 0, a: 0}
-    - _WindowColorA: {r: 0.04, g: 0.02980392, b: 0.010196078, a: 1}
+    - _WindowColorA: {r: 0.060749993, g: 0.19574997, b: 0.27, a: 1}
     - _WindowColorB: {r: 0.99215686, g: 0.7254902, b: 0.41568628, a: 1}
     - _WindowGap: {r: 12, g: 12, b: 0, a: 0}
     - _WindowSize: {r: 64, g: 32, b: 0, a: 0}

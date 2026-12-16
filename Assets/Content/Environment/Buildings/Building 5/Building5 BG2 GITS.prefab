@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2953996994596305083
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4164767543522466977, guid: 904129403fa1d7b499c4cd13789330a7, type: 3}
+      propertyPath: windowColorA.b
+      value: 0.27
+      objectReference: {fileID: 0}
+    - target: {fileID: 4164767543522466977, guid: 904129403fa1d7b499c4cd13789330a7, type: 3}
+      propertyPath: windowColorA.g
+      value: 0.19774646
+      objectReference: {fileID: 0}
+    - target: {fileID: 4164767543522466977, guid: 904129403fa1d7b499c4cd13789330a7, type: 3}
+      propertyPath: windowColorA.r
+      value: 0.060845073
+      objectReference: {fileID: 0}
+    - target: {fileID: 4164767543522466977, guid: 904129403fa1d7b499c4cd13789330a7, type: 3}
+      propertyPath: buildingColor.b
+      value: 0.3137255
+      objectReference: {fileID: 0}
+    - target: {fileID: 4164767543522466977, guid: 904129403fa1d7b499c4cd13789330a7, type: 3}
+      propertyPath: buildingColor.g
+      value: 0.22745098
+      objectReference: {fileID: 0}
+    - target: {fileID: 4164767543522466977, guid: 904129403fa1d7b499c4cd13789330a7, type: 3}
+      propertyPath: buildingColor.r
+      value: 0.07058824
+      objectReference: {fileID: 0}
+    - target: {fileID: 5596529278115787063, guid: 904129403fa1d7b499c4cd13789330a7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5596529278115787063, guid: 904129403fa1d7b499c4cd13789330a7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5596529278115787063, guid: 904129403fa1d7b499c4cd13789330a7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5596529278115787063, guid: 904129403fa1d7b499c4cd13789330a7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5596529278115787063, guid: 904129403fa1d7b499c4cd13789330a7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5596529278115787063, guid: 904129403fa1d7b499c4cd13789330a7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5596529278115787063, guid: 904129403fa1d7b499c4cd13789330a7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5596529278115787063, guid: 904129403fa1d7b499c4cd13789330a7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5596529278115787063, guid: 904129403fa1d7b499c4cd13789330a7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5596529278115787063, guid: 904129403fa1d7b499c4cd13789330a7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8131875419712681844, guid: 904129403fa1d7b499c4cd13789330a7, type: 3}
+      propertyPath: m_Name
+      value: Building5 BG2 GITS
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 904129403fa1d7b499c4cd13789330a7, type: 3}

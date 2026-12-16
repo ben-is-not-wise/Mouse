@@ -38,6 +38,8 @@ namespace HackedDesign
         [SerializeField] GameObject levelExitPrefab;
 
         [Header("Background")]
+        [Tooltip("Swappable set of BG1-3 building prefabs. If empty, the legacy lists below are used.")]
+        [SerializeField] BackgroundSet backgroundSet;
         [SerializeField] List<GameObject> bg1Prefabs = new List<GameObject>();
         [SerializeField] Transform bg1Parent;
         [SerializeField] List<GameObject> bg2Prefabs = new List<GameObject>();
@@ -266,14 +268,15 @@ namespace HackedDesign
             //SpawnProps(propCount);
         }
 
-        private void SpawnBG1() => SpawnBG(bg1Prefabs, bg1Parent);
+        private void SpawnBG1() => SpawnBG(backgroundSet != null ? backgroundSet.layer1 : bg1Prefabs, bg1Parent);
 
-        private void SpawnBG2() => SpawnBG(bg2Prefabs, bg2Parent);
+        private void SpawnBG2() => SpawnBG(backgroundSet != null ? backgroundSet.layer2 : bg2Prefabs, bg2Parent);
 
-        private void SpawnBG3() => SpawnBG(bg3Prefabs, bg3Parent);
+        private void SpawnBG3() => SpawnBG(backgroundSet != null ? backgroundSet.layer3 : bg3Prefabs, bg3Parent);
 
         private void SpawnBG(List<GameObject> prefabs, Transform parent)
         {
+            if (prefabs == null || prefabs.Count == 0 || parent == null) return;
             float xPosition = 0;
             for (int i = 0; i < 20; i++)
             {

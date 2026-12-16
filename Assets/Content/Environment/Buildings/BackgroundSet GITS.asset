@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfe133e044ecbd47893a307d9fef819, type: 3}
+  m_Name: BackgroundSet GITS
+  m_EditorClassIdentifier: Mouse::HackedDesign.BackgroundSet
+  layer1:
+  - {fileID: 7643013961957219248, guid: c696e4334bf7422428a256bd9b681b31, type: 3}
+  - {fileID: 4385942168397328148, guid: afeecf516bae3d84ea2176b174e27f0d, type: 3}
+  - {fileID: 2965879437568589134, guid: 703bbe45b8f04dc4c828aa4f3f17f916, type: 3}
+  - {fileID: 7967976390196579994, guid: 440879eb4c63ae04e9ab3c01cdc32d8e, type: 3}
+  layer2:
+  - {fileID: 3912533284935858365, guid: d6f40e7dc3cb9994b97205d84cb0f59c, type: 3}
+  - {fileID: 6351356412346470351, guid: 69754a87f0ed4f847804774a01a49090, type: 3}
+  - {fileID: 3253579885695566718, guid: eb119d758baf9b944a0f0f5c6c0ad6fe, type: 3}
+  - {fileID: 1389582825325138475, guid: 55a1baa703f992d468780c90da266a2b, type: 3}
+  layer3:
+  - {fileID: 3918763802117070834, guid: 76fb14c580a45ef4eaf9d40fd4978312, type: 3}
+  - {fileID: 833720913554616227, guid: 5e1591223e7663a48bba27751e16aa9b, type: 3}
+  - {fileID: 1870613973045956382, guid: 9dc0f5275fc046e43b6fb686468720c5, type: 3}
+  - {fileID: 4703655921743581967, guid: f21ad54c9eb176e42b010c905a902fc5, type: 3}

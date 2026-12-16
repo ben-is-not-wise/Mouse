@@ -1,0 +1,22 @@
+# Which sprites use each pink/magenta (2026-12-15)
+
+- #5a1d2c (121 sprites): Characters/Mouse/Clothing x56, Characters/NPCs/Bowerbird x19, Characters/NPCs/Shrike x13, Enemies/Mooks x13, Characters/Mouse/Sprites x2, Characters/Base/Crouch Walk SHT.png x1, Characters/Base/Death SHT.png x1, Characters/Base/Gun Melee SHT.png x1, Characters/Base/Gun Run SHT.png x1, Characters/Base/Hurt SHT.png x1, Characters/Base/Idle SHT.png x1, Characters/Base/Interact SHT.png x1, Characters/Base/Jump SHT.png x1, Characters/Base/Kick SHT.png x1, Characters/Base/Ledge Climb SHT.png x1, Characters/Base/Punch SHT.png x1, Characters/Base/Roll SHT.png x1, Characters/Base/Run SHT.png x1, Characters/Base/Seated SHT.png x1, Characters/Base/Shoot SHT.png x1, Characters/Base/Walk SHT.png x1, Characters/Base/Wall Climb SHT.png x1, Characters/Base/Wall Hang SHT.png x1
+- #ff00ff (17 sprites): Environment/Buildings x17
+- #d37089 (8 sprites): Characters/Mouse/Clothing x3, Enemies/Mooks x2, Characters/Base/Death SHT.png x1, Characters/NPCs/Bowerbird x1, Characters/NPCs/Shrike x1
+- #d55475 (8 sprites): Characters/Mouse/Clothing x3, Enemies/Mooks x2, Characters/Base/Death SHT.png x1, Characters/NPCs/Bowerbird x1, Characters/NPCs/Shrike x1
+- #e65980 (6 sprites): Environment/Spawns x6
+- #e6336a (5 sprites): Characters/Mouse/Sprites x2, UI/Mateba.png x1, UI/Mateba32.png x1, UI/Mateba4.png x1
+- #ff5c8a (2 sprites): Info/Corps x2
+- #ff0048 (1 sprites): Environment/Spawns x1
+- #361720 (1 sprites): Faces.png x1
+- #410536 (1 sprites): Faces.png x1
+- #442033 (1 sprites): Faces.png x1
+- #580a3c (1 sprites): Faces.png x1
+- #713b54 (1 sprites): Faces.png x1
+- #8c174e (1 sprites): Faces.png x1
+- #943c4f (1 sprites): Faces.png x1
+- #9d416e (1 sprites): Faces.png x1
+- #c32b5f (1 sprites): Faces.png x1
+- #d64e7b (1 sprites): Faces.png x1
+- #d86eac (1 sprites): Faces.png x1
+- #e45a84 (1 sprites): Faces.png x1

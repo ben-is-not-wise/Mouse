@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfe133e044ecbd47893a307d9fef819, type: 3}
+  m_Name: BackgroundSet Blue
+  m_EditorClassIdentifier: Mouse::HackedDesign.BackgroundSet
+  layer1:
+  - {fileID: 5736261269389959373, guid: 47008d7a37746ff469286d3adeb54dd6, type: 3}
+  - {fileID: 1080302180978707184, guid: e439943eda325d24e859479729d73e46, type: 3}
+  - {fileID: 5590186125271067374, guid: 8f7483e34902cfe488e59efb89e09fb7, type: 3}
+  - {fileID: 8131875419712681844, guid: 01b0b8886d2b21f4eb7fb1dd33f0a21c, type: 3}
+  layer2:
+  - {fileID: 2170639827690418918, guid: d51251ad2c1c1b448ac174aa18fcbec8, type: 3}
+  - {fileID: 9085244913577251318, guid: 1a0383b3ed9920d449c41ecc35c68b90, type: 3}
+  - {fileID: 3676595927557255314, guid: e1c6d3ed18c4a67469f7fe7dfbda75e1, type: 3}
+  - {fileID: 8131875419712681844, guid: eb9ba769b11658246becd26c4f0984de, type: 3}
+  layer3:
+  - {fileID: 4957536714371383454, guid: 641f7582701a5764abeb58806d9edc8a, type: 3}
+  - {fileID: 7723336773285561825, guid: 45c19f7be01b9944fb2f1ced5868ed5f, type: 3}
+  - {fileID: 1428123774553436218, guid: f6b93e2aa2a65324d8650f5b319fab5b, type: 3}
+  - {fileID: 8131875419712681844, guid: 1959ab9284761964b96a6770bb2c626f, type: 3}
