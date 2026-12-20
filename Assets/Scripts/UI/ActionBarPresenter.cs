@@ -26,7 +26,6 @@ namespace HackedDesign.UI
 
         void OnEnable()
         {
-            Debug.Log("enable");
             os.changeActions += Repaint;
             Repaint();
         }

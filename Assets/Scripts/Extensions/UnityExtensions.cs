@@ -18,12 +18,15 @@ namespace HackedDesign
         /// <typeparam name="T"></typeparam>
         /// <param name="monoBehaviour"></param>
         /// <param name="reference"></param>
-        public static void AutoBind<T>(this MonoBehaviour monoBehaviour, ref T reference)
+        public static void AutoBind<T>(this MonoBehaviour monoBehaviour, ref T reference, bool showWarning = true)
         {
             if (reference == null)
             {
                 reference ??= monoBehaviour.GetComponent<T>();
-                Debug.LogWarning(nameof(reference) + " on " + monoBehaviour.name + " was not bound in the editor", monoBehaviour);
+                if (showWarning)
+                {
+                    Debug.LogWarning(nameof(reference) + " on " + monoBehaviour.name + " was not bound in the editor", monoBehaviour);
+                }
             }
         }
 

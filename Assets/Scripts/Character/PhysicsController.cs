@@ -19,7 +19,7 @@ namespace HackedDesign
         [SerializeField] private LayerMask ladderMask;
 
         [Header("Events")]
-        [SerializeField] private UnityEvent fallDeathEvent;
+        [SerializeField] private UnityEvent fallDeathEvent = new();
 
         [SerializeField] private bool onGround;
         [SerializeField] private bool onWall;
@@ -520,7 +520,7 @@ namespace HackedDesign
 
                 //Debug.Log($"Fall {fallingStartY} {transform.position.y} {fallingStartY - transform.position.y}");
 
-                if (fallingStartY - transform.position.y >= settings.fallDeathHeight)
+                if (fallingStartY - transform.position.y >= (settings != null ? settings.fallDeathHeight : 27f))
                 {
                     Debug.Log("SPLAT");
                     Stop();

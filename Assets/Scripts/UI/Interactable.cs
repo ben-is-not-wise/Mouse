@@ -37,7 +37,7 @@ namespace HackedDesign
         void Awake()
         {
             this.AutoBind(ref outlinable);
-            this.AutoBind(ref os);
+            this.AutoBind(ref os, false);
             statusIcon = GetComponentInChildren<StatusIcon>();
             Target(false);
             FixTag();

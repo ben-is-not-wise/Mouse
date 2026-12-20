@@ -7857,7 +7857,7 @@ Camera:
   far clip plane: 100
   field of view: 34
   orthographic: 1
-  orthographic size: 6.5
+  orthographic size: 11.25
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -7928,7 +7928,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 519420028}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c88f5cead0c0b2a4eb05b5900433f8d1, type: 3}
   m_Name: 
@@ -8093,6 +8093,7 @@ RectTransform:
   - {fileID: 9108524}
   - {fileID: 973282502}
   - {fileID: 206797943}
+  - {fileID: 1918371724}
   - {fileID: 469686745}
   - {fileID: 649124589}
   - {fileID: 1140212775}
@@ -8163,6 +8164,7 @@ MonoBehaviour:
   videoContents: {fileID: 2085851012}
   audioContents: {fileID: 434811752}
   inputContents: {fileID: 97799298}
+  rain: {fileID: 0}
 --- !u!114 &520506581
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8869,6 +8871,7 @@ GameObject:
   - component: {fileID: 601726442}
   - component: {fileID: 601726466}
   - component: {fileID: 601726465}
+  - component: {fileID: 601726471}
   m_Layer: 3
   m_Name: Mouse
   m_TagString: Player
@@ -8902,7 +8905,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: e9f305e946bf7b540b6eff64633b4b8c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -9482,6 +9485,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Mouse::HackedDesign.IndoorOutdoor
   interiorLayer: Interior
   startIndoors: 0
+--- !u!114 &601726471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 601726440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3db8c92418d96f94e9a64f30edcfb7f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mouse::HackedDesign.CharacterLitRim
+  defaultRimColor: {r: 1, g: 0.95, b: 0.85, a: 1}
+  litThreshold: 1
 --- !u!1001 &604305144
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29726,6 +29743,94 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5251229205595953684, guid: b1600ab34fe450e488a6a4f9e6ad8e26, type: 3}
   m_PrefabInstance: {fileID: 4512886336019983168}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1918371723
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1918371724}
+  - component: {fileID: 1918371726}
+  - component: {fileID: 1918371727}
+  m_Layer: 0
+  m_Name: Rain
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1918371724
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1918371723}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 520506577}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &1918371726
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1918371723}
+  m_CullTransparentMesh: 1
+--- !u!114 &1918371727
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1918371723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 510fa47b4f9431647999d551bc8d0ba0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mouse::UIRain
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  far:
+    count: 90
+    speed: 220
+    length: 8
+    colour: {r: 0.3647059, g: 0.40784314, b: 0.47058824, a: 1}
+    splashes: 0
+  near:
+    count: 60
+    speed: 360
+    length: 16
+    colour: {r: 0.6745098, g: 0.7137255, b: 0.8, a: 1}
+    splashes: 1
+  slant: 0.12
+  width: 1
+  splashSurfaces:
+  - {fileID: 1362505937}
+  splashChance: 0.5
+  splashColour: {r: 0.6745098, g: 0.7137255, b: 0.8, a: 1}
+  splashGravity: 900
+  splashSpeed: {x: 60, y: 120}
+  unscaledTime: 1
+  playOnEnable: 1
 --- !u!1 &1928689625
 GameObject:
   m_ObjectHideFlags: 0
@@ -32544,7 +32649,7 @@ MonoBehaviour:
     CustomLookAtTarget: 1
   Lens:
     FieldOfView: 34
-    OrthographicSize: 6.5
+    OrthographicSize: 11.25
     NearClipPlane: 0.3
     FarClipPlane: 100
     Dutch: 0
@@ -33996,7 +34101,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8196483871614914000, guid: b21cb333603e3214cba76fdfa1842bd3, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -34024,7 +34129,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 345649701310575973, guid: 095c2db5d5a282a4991951b556ef4629, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -50
       objectReference: {fileID: 0}
     - target: {fileID: 345649701310575973, guid: 095c2db5d5a282a4991951b556ef4629, type: 3}
       propertyPath: m_LocalPosition.y

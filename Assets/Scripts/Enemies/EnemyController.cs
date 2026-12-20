@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
 using UnityEngine.Events;
@@ -78,6 +78,22 @@ namespace HackedDesign
         public EnemySettings EnemySettings { get => enemySettings; private set => enemySettings = value; }
         public CharController Character { get => character; private set => character = value; }
 
+        private static readonly Collider2D[] probeOverlap = new Collider2D[1];
+        private static readonly RaycastHit2D[] probeHits = new RaycastHit2D[1];
+
+        /// <summary>Movement probes ignore trigger colliders (doors, exits, zones) so they never read as walls or ground.</summary>
+        public static bool SolidOverlap(Vector2 a, Vector2 b, LayerMask mask)
+        {
+            var filter = new ContactFilter2D { useTriggers = false, useLayerMask = true, layerMask = mask };
+            return Physics2D.OverlapArea(a, b, filter, probeOverlap) > 0;
+        }
+
+        public static RaycastHit2D SolidRaycast(Vector2 origin, Vector2 dir, float distance, LayerMask mask)
+        {
+            var filter = new ContactFilter2D { useTriggers = false, useLayerMask = true, layerMask = mask };
+            return Physics2D.Raycast(origin, dir, filter, probeHits, distance) > 0 ? probeHits[0] : default;
+        }
+
         public bool WallInFront
         {
             get
@@ -90,7 +106,7 @@ namespace HackedDesign
                     Debug.DrawLine(boxA, boxB, Color.green);
                 }
 #endif
-                return Physics2D.OverlapArea(boxA, boxB, movementMask);
+                return SolidOverlap(boxA, boxB, movementMask);
             }
         }
 
@@ -111,7 +127,7 @@ namespace HackedDesign
                     Debug.DrawLine(boxA, boxB, Color.green);
                 }
 #endif
-                return !Physics2D.OverlapArea(boxA, boxB, movementMask);
+                return !SolidOverlap(boxA, boxB, movementMask);
             }
         }
 
@@ -121,7 +137,7 @@ namespace HackedDesign
             {
                 var origin = (Vector2)transform.position;
                 var distance = EnemySettings.GroundProbeDistance;
-                var hit = Physics2D.Raycast(origin, Vector2.down, distance, movementMask);
+                var hit = SolidRaycast(origin, Vector2.down, distance, movementMask);
 #if UNITY_EDITOR
                 if (Application.isPlaying && Application.isEditor)
                 {

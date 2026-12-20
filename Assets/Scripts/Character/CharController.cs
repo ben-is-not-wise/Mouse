@@ -32,6 +32,7 @@ namespace HackedDesign
 
         private SpriteResolver[] spriteResolvers = System.Array.Empty<SpriteResolver>();
         private SpriteRenderer[] bodyRenderers = System.Array.Empty<SpriteRenderer>();
+        private CharacterLitRim litRim;
         private readonly List<VisibilityZone> visibilityZones = new();
         private IndoorOutdoor? indoorOutdoor;
 
@@ -133,6 +134,10 @@ namespace HackedDesign
             this.AutoBind(ref spriteLibrary);
             spriteResolvers = GetComponentsInChildren<SpriteResolver>(includeInactive: true);
             bodyRenderers = System.Array.ConvertAll(spriteResolvers, r => r.GetComponent<SpriteRenderer>());
+            if (TryGetComponent(out litRim))
+            {
+                litRim.Bind(bodyRenderers);
+            }
             if (head == null)
             {
                 head = transform;
@@ -385,7 +390,12 @@ namespace HackedDesign
                 knockback = knockback
             });
 
-            OperatingSystem.UpdateVisibility(IsCrouched, Mathf.Abs(InputDirection) >= Mathf.Epsilon, InShadow(), ZoneVisibility());
+            var zoneVisibility = ZoneVisibility();
+            OperatingSystem.UpdateVisibility(IsCrouched, Mathf.Abs(InputDirection) >= Mathf.Epsilon, InShadow(), zoneVisibility);
+            if (litRim != null)
+            {
+                litRim.SetLit(RimZone(litRim.LitThreshold));
+            }
             UpdateHiddenTint();
         }
 
@@ -402,6 +412,21 @@ namespace HackedDesign
                 }
             }
             return result;
+        }
+
+        // Brightest applicable light zone at or above the threshold, for the light rim.
+        private VisibilityZone RimZone(float threshold)
+        {
+            VisibilityZone best = null;
+            foreach (var zone in this.visibilityZones)
+            {
+                if (zone != null && !zone.IsShadow && AppliesToMe(zone) && zone.Visibility >= threshold
+                    && (best == null || zone.Visibility > best.Visibility))
+                {
+                    best = zone;
+                }
+            }
+            return best;
         }
 
         private bool InShadow() => this.visibilityZones.Exists(zone => zone != null && zone.IsShadow && AppliesToMe(zone));

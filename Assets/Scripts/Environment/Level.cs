@@ -276,9 +276,13 @@ namespace HackedDesign
 
         private void SpawnBG(List<GameObject> prefabs, Transform parent)
         {
-            if (prefabs == null || prefabs.Count == 0 || parent == null) return;
+            if (prefabs == null || prefabs.Count == 0 || parent == null)
+            {
+                return;
+            }
+
             float xPosition = 0;
-            for (int i = 0; i < 20; i++)
+            for (int i = 0; i < 10; i++)
             {
                 var prefab = prefabs[Random.Range(0, prefabs.Count)];
                 var bg = Instantiate(prefab, new Vector3(xPosition, Random.Range(-8f, 5f) + parent.transform.position.y, 0), Quaternion.identity, parent);

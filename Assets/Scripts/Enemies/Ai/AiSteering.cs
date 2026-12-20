@@ -128,7 +128,7 @@ namespace HackedDesign
             {
                 float dx = Mathf.Lerp(GapMinDistance, maxReach, i / (float)GapLandingSamples);
                 var origin = (Vector2)ctx.position + new Vector2(ctx.facing * dx, apex);
-                var hit = Physics2D.Raycast(origin, Vector2.down, castDistance, ctx.movementMask);
+                var hit = EnemyController.SolidRaycast(origin, Vector2.down, castDistance, ctx.movementMask);
                 if (hit.collider == null)
                 {
                     continue;

@@ -12,6 +12,7 @@ namespace HackedDesign.UI
         [SerializeField] private GameObject videoContents;
         [SerializeField] private GameObject audioContents;
         [SerializeField] private GameObject inputContents;
+        [SerializeField] private UIRain rain;
 
         private MenuState currentMenuState = MenuState.Boot;
         private SettingsState currentSettingsState = SettingsState.Game;
@@ -105,8 +106,15 @@ namespace HackedDesign.UI
             Repaint();
         }
 
+        public override void Hide()
+        {
+            if (rain != null) rain.SetRaining(false);
+            base.Hide();
+        }
+
         public override void Repaint()
         {
+            if (rain != null && !rain.Raining) rain.SetRaining(true);
             bootWindow.SetActive(currentMenuState == MenuState.Boot);
             creditsWindow.SetActive(currentMenuState == MenuState.Credits);
             settingsWindow.SetActive(currentMenuState == MenuState.Settings);
