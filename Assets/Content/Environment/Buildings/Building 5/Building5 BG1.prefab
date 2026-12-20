@@ -58,6 +58,7 @@ GameObject:
   - component: {fileID: 6333426973564981591}
   - component: {fileID: 6354376932601107651}
   - component: {fileID: 5613684138443674233}
+  - component: {fileID: 520442959915711816}
   m_Layer: 7
   m_Name: Yellow
   m_TagString: Untagged
@@ -169,6 +170,57 @@ MonoBehaviour:
   buildingColor: {r: 0.31764707, g: 0.39607844, b: 0.5019608, a: 1}
   windowColorA: {r: 0.28627452, g: 0.35686275, b: 0.4509804, a: 1}
   windowColorB: {r: 0.99215686, g: 0.7254902, b: 0.41568628, a: 1}
+--- !u!60 &520442959915711816
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5610335305015579741}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 1}
+    oldSize: {x: 48, y: 64}
+    newSize: {x: 16, y: 16}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0, y: 0}
+      - {x: 0, y: -64}
+      - {x: 48, y: -64}
+      - {x: 48, y: 0}
+  m_UseDelaunayMesh: 1
 --- !u!1 &7187589194700690929
 GameObject:
   m_ObjectHideFlags: 0

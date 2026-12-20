@@ -18,9 +18,38 @@ namespace HackedDesign
         [SerializeField] private bool overrideRimColor = false;
         [SerializeField] private Color rimColor = new(1f, 0.95f, 0.85f, 1f);
 
+        private Collider2D zoneCollider;
+        public Collider2D Collider => this.zoneCollider != null ? this.zoneCollider : (this.zoneCollider = GetComponent<Collider2D>());
+
         public bool IsShadow => this.isShadow;
         public float Visibility => this.visibility;
         public bool Indoors => this.indoors;
+        /// <summary>The renderer this zone's light belongs to, for sorting: rim sprite, own, then parent.</summary>
+        public SpriteRenderer SortRenderer
+        {
+            get
+            {
+                if (this.rimColorSprite != null) return this.rimColorSprite;
+                if (this.sortRenderer == null)
+                {
+                    this.sortRenderer = GetComponent<SpriteRenderer>();
+                    if (this.sortRenderer == null) this.sortRenderer = GetComponentInParent<SpriteRenderer>();
+                }
+                return this.sortRenderer;
+            }
+        }
+        private SpriteRenderer sortRenderer;
+
+        /// <summary>Rim opacity: neon signs dim with depth (GameSettings > Neon depth), other zones 1.</summary>
+        public float RimStrength
+        {
+            get
+            {
+                if (GetComponentInParent<NeonDepth>() == null || SortRenderer == null) return 1f;
+                return NeonDepth.HaloStrengthFor(SortRenderer.sortingLayerName);
+            }
+        }
+
         public Vector2 RimLightPosition => (this.rimLightPoint != null ? this.rimLightPoint : this.transform).position;
         public Color? RimColor
         {

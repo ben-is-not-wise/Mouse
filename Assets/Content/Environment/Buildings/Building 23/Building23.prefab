@@ -134,8 +134,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1311501950650299260}
   - component: {fileID: 270336674234060415}
-  - component: {fileID: 6080345753684235804}
   - component: {fileID: 8631627389770011472}
+  - component: {fileID: 8653382402010322263}
   m_Layer: 7
   m_Name: Building
   m_TagString: Untagged
@@ -219,8 +219,33 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!68 &6080345753684235804
-EdgeCollider2D:
+--- !u!114 &8631627389770011472
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7725735039552812564}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84e283ecf6994794a99e19004bb929bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mouse::HackedDesign.BuildingWindowSeed
+  spriteRenderer: {fileID: 270336674234060415}
+  gridOffset: {x: 35, y: 24}
+  windowSize: {x: 98, y: 76}
+  windowGap: {x: 2, y: 12}
+  minInterval: 10
+  maxInterval: 60
+  flickerChance: 0.3
+  flickerProbability: 0.1
+  quickFlickChance: 0.1
+  keyTolerance: 0.05
+  buildingColor: {r: 0, g: 0, b: 0, a: 1}
+  windowColorA: {r: 0.32941177, g: 0.30980393, b: 0.2627451, a: 1}
+  windowColorB: {r: 0.99215686, g: 0.7254902, b: 0.41568628, a: 1}
+--- !u!60 &8653382402010322263
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -254,43 +279,24 @@ EdgeCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_EdgeRadius: 0
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 1}
+    oldSize: {x: 48, y: 64}
+    newSize: {x: 16, y: 16}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Points:
-  - {x: 48, y: -64}
-  - {x: 48, y: 0}
-  - {x: 17, y: 0}
-  - {x: 7, y: -5}
-  - {x: 0, y: -5}
-  - {x: 0, y: -64}
-  m_AdjacentStartPoint: {x: 0, y: 0}
-  m_AdjacentEndPoint: {x: 0, y: 0}
-  m_UseAdjacentStartPoint: 0
-  m_UseAdjacentEndPoint: 0
---- !u!114 &8631627389770011472
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7725735039552812564}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84e283ecf6994794a99e19004bb929bb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Mouse::HackedDesign.BuildingWindowSeed
-  spriteRenderer: {fileID: 270336674234060415}
-  gridOffset: {x: 35, y: 24}
-  windowSize: {x: 98, y: 76}
-  windowGap: {x: 2, y: 12}
-  minInterval: 10
-  maxInterval: 60
-  flickerChance: 0.3
-  flickerProbability: 0.1
-  quickFlickChance: 0.1
-  keyTolerance: 0.05
-  buildingColor: {r: 0, g: 0, b: 0, a: 1}
-  windowColorA: {r: 0.32941177, g: 0.30980393, b: 0.2627451, a: 1}
-  windowColorB: {r: 0.99215686, g: 0.7254902, b: 0.41568628, a: 1}
+    m_Paths:
+    - - {x: 48, y: -64}
+      - {x: 48, y: 0}
+      - {x: 17, y: 0}
+      - {x: 7, y: -5}
+      - {x: 0, y: -5}
+      - {x: 0, y: -64}
+  m_UseDelaunayMesh: 1
 --- !u!1 &8131875419712681844
 GameObject:
   m_ObjectHideFlags: 0

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 759593924568943018}
   - component: {fileID: 2952685519826531637}
-  - component: {fileID: 6573909924021351970}
+  - component: {fileID: 8033381560320025610}
   m_Layer: 7
   m_Name: Building
   m_TagString: Untagged
@@ -93,8 +93,8 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!68 &6573909924021351970
-EdgeCollider2D:
+--- !u!60 &8033381560320025610
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -128,22 +128,28 @@ EdgeCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_EdgeRadius: 0
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 1}
+    oldSize: {x: 16, y: 64}
+    newSize: {x: 16, y: 16}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Points:
-  - {x: 0, y: -64.25}
-  - {x: 0, y: 0}
-  - {x: 5, y: 0}
-  - {x: 5, y: -2}
-  - {x: 9, y: -2}
-  - {x: 9, y: -4}
-  - {x: 13, y: -4}
-  - {x: 13, y: -6}
-  - {x: 16, y: -6}
-  - {x: 16, y: -64}
-  m_AdjacentStartPoint: {x: 0, y: 0}
-  m_AdjacentEndPoint: {x: 0, y: 0}
-  m_UseAdjacentStartPoint: 0
-  m_UseAdjacentEndPoint: 0
+    m_Paths:
+    - - {x: 0, y: -64.25}
+      - {x: 0, y: 0}
+      - {x: 5, y: 0}
+      - {x: 5, y: -2}
+      - {x: 9, y: -2}
+      - {x: 9, y: -4}
+      - {x: 13, y: -4}
+      - {x: 13, y: -6}
+      - {x: 16, y: -6}
+      - {x: 16, y: -64}
+  m_UseDelaunayMesh: 1
 --- !u!1 &8131875419712681844
 GameObject:
   m_ObjectHideFlags: 0

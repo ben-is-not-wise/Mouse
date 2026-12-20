@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -80,6 +80,9 @@ namespace HackedDesign
             new NeonDepthEntry { layer = "Background 1", tubeBrightness = 0.4f, haloStrength = 0.3f },
         };
 
+        [Tooltip("Physics layers whose colliders block a light zone that sorts behind them (buildings, walls). Triggers count. Default: Environment + Background.")]
+        [SerializeField] private LayerMask lightBlockers = (1 << 7) | (1 << 14);
+
         [Header("Debug loadout")]
         [Tooltip("Replace Mouse's starting kit with the debug loadout at the start of each raid.")]
         [SerializeField] private bool useDebugLoadout = false;
@@ -112,6 +115,7 @@ namespace HackedDesign
         public float SecuritySafeRadius => this.securitySafeRadius;
 
         public IReadOnlyList<NeonDepthEntry> NeonDepth => this.neonDepth;
+        public LayerMask LightBlockers => this.lightBlockers;
 
         public bool UseDebugLoadout => this.useDebugLoadout;
         public CharacterSettings DebugLoadout => this.debugLoadout;

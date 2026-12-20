@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 
 using System.Collections;
 using System.Collections.Generic;
@@ -394,7 +394,8 @@ namespace HackedDesign
             OperatingSystem.UpdateVisibility(IsCrouched, Mathf.Abs(InputDirection) >= Mathf.Epsilon, InShadow(), zoneVisibility);
             if (litRim != null)
             {
-                litRim.SetLit(RimZone(litRim.LitThreshold));
+                var rimZone = RimZone(litRim.LitThreshold, out var rimAmount);
+                litRim.SetLit(rimZone, rimAmount);
             }
             UpdateHiddenTint();
         }
@@ -402,11 +403,13 @@ namespace HackedDesign
         private float? ZoneVisibility()
         {
             this.visibilityZones.RemoveAll(zone => zone == null);
+            UpdateLightSamples();
 
             float? result = null;
             foreach (var zone in this.visibilityZones)
             {
-                if (!zone.IsShadow && AppliesToMe(zone))
+                // Stealth: a light counts once at least half the body is in it and unblocked.
+                if (!zone.IsShadow && AppliesToMe(zone) && LitFraction(zone) >= 0.5f)
                 {
                     result = Mathf.Max(result ?? 0f, zone.Visibility);
                 }
@@ -414,20 +417,101 @@ namespace HackedDesign
             return result;
         }
 
-        // Brightest applicable light zone at or above the threshold, for the light rim.
-        private VisibilityZone RimZone(float threshold)
+        // Light zone at or above the threshold that covers the most of the body, for the light rim.
+        private VisibilityZone? RimZone(float threshold, out float amount)
         {
-            VisibilityZone best = null;
+            VisibilityZone? best = null;
+            amount = 0f;
             foreach (var zone in this.visibilityZones)
             {
-                if (zone != null && !zone.IsShadow && AppliesToMe(zone) && zone.Visibility >= threshold
-                    && (best == null || zone.Visibility > best.Visibility))
-                {
-                    best = zone;
-                }
+                if (zone == null || zone.IsShadow || !AppliesToMe(zone) || zone.Visibility < threshold) continue;
+                float f = LitFraction(zone);
+                if (f > amount) { best = zone; amount = f; }
             }
             return best;
         }
+
+        // Light sampling: a grid of points over the body collider. A point is lit by a zone when the
+        // zone covers it and no solid building/wall collider there sorts between the zone and the
+        // character (outdoor zones only). The lit fraction blends the rim at zone and building edges.
+        private const int LightSampleColumns = 3;
+        private const int LightSampleRows = 4;
+        private readonly Vector2[] lightSamples = new Vector2[LightSampleColumns * LightSampleRows];
+        private readonly List<SpriteRenderer>[] lightSampleBlockers = InitBlockerLists();
+        private readonly List<Collider2D> lightBlockerHits = new();
+        private long mySortKey;
+
+        private static List<SpriteRenderer>[] InitBlockerLists()
+        {
+            var lists = new List<SpriteRenderer>[LightSampleColumns * LightSampleRows];
+            for (int i = 0; i < lists.Length; i++) lists[i] = new List<SpriteRenderer>();
+            return lists;
+        }
+
+        private void UpdateLightSamples()
+        {
+            var bounds = this.collider != null ? this.collider.bounds : new Bounds(transform.position, Vector3.one);
+            for (int y = 0; y < LightSampleRows; y++)
+                for (int x = 0; x < LightSampleColumns; x++)
+                {
+                    // Cell centres, so samples sit inside the body rather than on its outline.
+                    float u = (x + 0.5f) / LightSampleColumns, v = (y + 0.5f) / LightSampleRows;
+                    lightSamples[y * LightSampleColumns + x] = new Vector2(
+                        Mathf.Lerp(bounds.min.x, bounds.max.x, u), Mathf.Lerp(bounds.min.y, bounds.max.y, v));
+                }
+
+            mySortKey = long.MinValue;
+            foreach (var r in bodyRenderers) if (r != null) mySortKey = System.Math.Max(mySortKey, SortKey(r));
+
+            foreach (var list in lightSampleBlockers) list.Clear();
+            var gameSettings = Game.Instance != null ? Game.Instance.GameSettings : null;
+            if (gameSettings == null || gameSettings.LightBlockers.value == 0) return;
+
+            // Triggers count too: background buildings carry trigger-only LightBlocker colliders.
+            var filter = new ContactFilter2D { useTriggers = true, useLayerMask = true, layerMask = gameSettings.LightBlockers };
+            for (int i = 0; i < lightSamples.Length; i++)
+            {
+                lightBlockerHits.Clear();
+                Physics2D.OverlapPoint(lightSamples[i], filter, lightBlockerHits);
+                foreach (var hit in lightBlockerHits)
+                {
+                    if (hit.isTrigger && hit.GetComponent<VisibilityZone>() != null) continue;
+                    // No ?? here: Unity's fake-null objects would slip through it.
+                    var r = hit.GetComponent<SpriteRenderer>();
+                    if (r == null) r = hit.GetComponentInParent<SpriteRenderer>();
+                    if (r == null) r = hit.GetComponentInChildren<SpriteRenderer>();
+                    if (r != null) lightSampleBlockers[i].Add(r);
+                }
+            }
+        }
+
+        private float LitFraction(VisibilityZone zone)
+        {
+            var zoneCollider = zone.Collider;
+            var zoneRenderer = zone.SortRenderer;
+            bool canBlock = !zone.Indoors && zoneRenderer != null && bodyRenderers.Length > 0;
+            long zoneKey = canBlock ? SortKey(zoneRenderer!) : 0;
+
+            int lit = 0;
+            for (int i = 0; i < lightSamples.Length; i++)
+            {
+                if (zoneCollider != null && !zoneCollider.OverlapPoint(lightSamples[i])) continue;
+                bool blocked = false;
+                if (canBlock)
+                {
+                    foreach (var r in lightSampleBlockers[i])
+                    {
+                        long k = SortKey(r);
+                        if (k > zoneKey && k < mySortKey) { blocked = true; break; }
+                    }
+                }
+                if (!blocked) lit++;
+            }
+            return (float)lit / lightSamples.Length;
+        }
+
+        private static long SortKey(Renderer r) =>
+            ((long)SortingLayer.GetLayerValueFromID(r.sortingLayerID) << 17) + r.sortingOrder + 65536;
 
         private bool InShadow() => this.visibilityZones.Exists(zone => zone != null && zone.IsShadow && AppliesToMe(zone));
 

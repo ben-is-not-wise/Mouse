@@ -22,5 +22,24 @@ MonoBehaviour:
   skipTypewriter: 0
   guardsPerAlarm: 1
   alarmCooldown: 10
+  maxActiveGuards: 8
+  maxGuardsPerLevel: 20
+  implantAlarm: 2
+  ghostUploadSeconds: 8
+  maxGhosts: 5
+  holdGuardInterval: 10
+  guardsPerHoldWave: 1
+  guardsPerGhost: 1
+  securitySafeRadius: 12
+  neonDepth:
+  - layer: Background 3
+    tubeBrightness: 0.95
+    haloStrength: 0.9
+  - layer: Background 2
+    tubeBrightness: 0.8
+    haloStrength: 0.75
+  - layer: Background 1
+    tubeBrightness: 0.6
+    haloStrength: 0.55
   useDebugLoadout: 1
   debugLoadout: {fileID: 11400000, guid: 5259390fbded466ba325252d92812654, type: 2}

@@ -42,6 +42,13 @@ namespace HackedDesign
             }
         }
 
+        /// <summary>Halo strength for a sorting layer (1 if not listed). Used to scale the character rim.</summary>
+        public static float HaloStrengthFor(string layer)
+        {
+            if (Game.Instance == null || Game.Instance.GameSettings == null) return 1f;
+            return Find(layer)?.haloStrength ?? 1f;
+        }
+
         private static NeonDepthEntry Find(string layer)
         {
             foreach (var e in Game.Instance.GameSettings.NeonDepth)
