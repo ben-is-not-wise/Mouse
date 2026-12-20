@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2067767991554172357}
   - component: {fileID: 268712204332231836}
   - component: {fileID: 2421666856242430771}
+  - component: {fileID: 2902076242280903793}
   m_Layer: 0
   m_Name: BlackSquare
   m_TagString: Untagged
@@ -139,6 +140,18 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.5, y: 0.5}
   m_EdgeRadius: 0
+--- !u!114 &2902076242280903793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4556319950646940467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 034bc47afcbf5e141a58d5c20b7808e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EPO::EPOOutline.TargetStateListener
 --- !u!1001 &7312921628035261499
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -186,6 +199,34 @@ PrefabInstance:
     - target: {fileID: 2362726657694815651, guid: 21e88d0c99e0f6e4793095b18a170b4d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6970442382262150216, guid: 21e88d0c99e0f6e4793095b18a170b4d, type: 3}
+      propertyPath: outlineTargets.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6970442382262150216, guid: 21e88d0c99e0f6e4793095b18a170b4d, type: 3}
+      propertyPath: outlineTargets.Array.data[1].renderer
+      value: 
+      objectReference: {fileID: 268712204332231836}
+    - target: {fileID: 6970442382262150216, guid: 21e88d0c99e0f6e4793095b18a170b4d, type: 3}
+      propertyPath: outlineTargets.Array.data[1].CutoutMask
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6970442382262150216, guid: 21e88d0c99e0f6e4793095b18a170b4d, type: 3}
+      propertyPath: outlineTargets.Array.data[1].CutoutThreshold
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6970442382262150216, guid: 21e88d0c99e0f6e4793095b18a170b4d, type: 3}
+      propertyPath: outlineTargets.Array.data[1].Bounds.m_Extent.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6970442382262150216, guid: 21e88d0c99e0f6e4793095b18a170b4d, type: 3}
+      propertyPath: outlineTargets.Array.data[1].Bounds.m_Extent.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6970442382262150216, guid: 21e88d0c99e0f6e4793095b18a170b4d, type: 3}
+      propertyPath: outlineTargets.Array.data[1].Bounds.m_Extent.z
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 7871036895739593183, guid: 21e88d0c99e0f6e4793095b18a170b4d, type: 3}
       propertyPath: m_Name

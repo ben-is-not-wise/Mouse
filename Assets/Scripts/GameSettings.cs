@@ -15,6 +15,15 @@ namespace HackedDesign
         SkipAct0
     }
 
+    [Serializable]
+    public class NeonDepthEntry
+    {
+        [SortingLayer] public string layer;
+        [Range(0, 1)] public float tubeBrightness = 1f;
+        [Tooltip("Multiplies the halo's alpha (NeonEdge / NeonGlow renderers).")]
+        [Range(0, 1)] public float haloStrength = 1f;
+    }
+
     [CreateAssetMenu(fileName = "GameSettings", menuName = "Mouse/Settings/Game")]
     public class GameSettings : ScriptableObject
     {
@@ -62,6 +71,15 @@ namespace HackedDesign
         [Tooltip("No guards, cameras or traps are bought within this many units (left or right) of the start, which is also the exit.")]
         [SerializeField] private float securitySafeRadius = 12f;
 
+        [Header("Neon depth")]
+        [Tooltip("Per sorting layer: how bright neon tubes are and how strong their halo is. Layers not listed keep full strength. Read by NeonDepth.")]
+        [SerializeField] private List<NeonDepthEntry> neonDepth = new List<NeonDepthEntry>
+        {
+            new NeonDepthEntry { layer = "Background 3", tubeBrightness = 0.7f, haloStrength = 0.75f },
+            new NeonDepthEntry { layer = "Background 2", tubeBrightness = 0.55f, haloStrength = 0.5f },
+            new NeonDepthEntry { layer = "Background 1", tubeBrightness = 0.4f, haloStrength = 0.3f },
+        };
+
         [Header("Debug loadout")]
         [Tooltip("Replace Mouse's starting kit with the debug loadout at the start of each raid.")]
         [SerializeField] private bool useDebugLoadout = false;
@@ -92,6 +110,8 @@ namespace HackedDesign
         public int GuardsPerGhost => this.guardsPerGhost;
 
         public float SecuritySafeRadius => this.securitySafeRadius;
+
+        public IReadOnlyList<NeonDepthEntry> NeonDepth => this.neonDepth;
 
         public bool UseDebugLoadout => this.useDebugLoadout;
         public CharacterSettings DebugLoadout => this.debugLoadout;

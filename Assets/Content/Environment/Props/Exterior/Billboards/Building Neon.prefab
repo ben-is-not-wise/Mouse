@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7231488125231602498}
   - component: {fileID: 6286129887318735114}
   - component: {fileID: -3564171839290160150}
+  - component: {fileID: -7767037544888418777}
   m_Layer: 0
   m_Name: Building Neon
   m_TagString: Untagged
@@ -148,7 +149,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9180354152676982706}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4615ea1dd3708ad4aa826a37e6cae0ce, type: 3}
   m_Name: 
@@ -169,3 +170,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Mouse::HackedDesign.SortWithParent
   minZoneLayer: Background 3
   orderOffset: 1
+--- !u!114 &-7767037544888418777
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9180354152676982706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60c67d19c4349954db9208a66a9d8e9a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mouse::HackedDesign.NeonDepth
+  fullStrength: 0
